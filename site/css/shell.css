@@ -1,0 +1,26 @@
+.stage{position:absolute;inset:0;width:100%;height:100%;z-index:-1;display:block;pointer-events:none}
+.poster{width:100%;height:100%;object-fit:contain;display:block}.gl .poster{visibility:hidden}
+.skip{position:fixed;left:16px;top:-80px;z-index:20;background:var(--ivory);color:var(--ink);padding:14px 20px;border-radius:999px}.skip:focus{top:16px}
+.nav{position:fixed;inset:0 0 auto;z-index:10;color:var(--ivory);transition:background-color .25s ease,color .25s ease}
+.nav .wrap{display:flex;align-items:center;gap:32px;height:72px}
+.nav .brand{display:flex;align-items:center;gap:14px;text-decoration:none;min-height:44px;margin-right:auto}
+.nav .brand .m{width:36px;height:34px}.nav .brand .w{height:27px;width:auto;display:block}
+.nav ul{display:flex;gap:28px}.nav li a{display:inline-flex;align-items:center;min-height:44px;text-decoration:none;font-size:16px;color:inherit;opacity:.82;transition:opacity .15s ease}
+.nav .btn{min-height:44px;padding:0 20px;font-size:15px}
+.nav .only{display:none}
+.nav .menu{display:none;background:none;border:1px solid currentColor;border-radius:999px;min-height:44px;padding:0 18px;cursor:pointer}
+.nav::before{content:"";position:absolute;inset:0 0 -28px;z-index:-1;pointer-events:none;opacity:0;transition:opacity .25s ease;background:linear-gradient(rgba(8,8,8,.985) 62%,rgba(8,8,8,0))}
+.nav.scrolled::before{opacity:1}
+.nav.on-paper{color:var(--ink)}.nav.on-paper::before{background:linear-gradient(rgba(230,223,213,.99) 62%,rgba(230,223,213,0))}
+.nav.on-paper .btn{background:var(--ink);color:var(--ivory)}
+@media(hover:hover){.nav li a:hover{opacity:1}}
+@media(max-width:899px){
+  .nav .menu{display:block}.nav .wrap{height:64px;flex-wrap:wrap}.nav .btn{display:none}
+  .nav ul{display:none;order:3;width:100%;flex-direction:column;gap:0;padding-bottom:16px}
+  .nav.open{transition:none;max-height:100svh;overflow:auto;background:var(--ground-2);color:var(--ivory)}.nav.open.on-paper{background:var(--paper);color:var(--ink)}
+  .nav.open .wrap{height:auto;padding-block:10px}.nav.open ul{display:flex}.nav.open .only{display:block}.nav.open li a{width:100%;font:480 24px/1.2 var(--display);min-height:52px;opacity:1}
+}
+/* without scripts: a plain header with every link showing */
+html:not(.js) .nav{position:relative;background:var(--ground)}html:not(.js) .nav .menu{display:none}
+@media(max-width:899px){html:not(.js) .nav .wrap{height:auto;padding-block:10px;gap:4px 24px}html:not(.js) .nav ul{display:flex;flex-direction:row;flex-wrap:wrap;gap:0 22px;padding:0}html:not(.js) .nav .only{display:block}}
+.js .nojs{display:none}

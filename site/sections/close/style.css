@@ -1,0 +1,76 @@
+/* beat 1: the mark comes back together */
+/* --m is the height kept clear for the mark, so the statement can never run over it */
+#close .re-form{--top:88px;--m:max(300px,100svh - 88px - 32px - clamp(300px,17vw + 100px,400px));position:relative;isolation:isolate;overflow:clip;min-height:100svh;padding-top:calc(var(--top) + var(--m) + 32px);display:flex;align-items:flex-end}
+#close .mark-slot{position:absolute;z-index:-1;left:50%;top:var(--top);width:min(92vw,1000px);height:var(--m);transform:translateX(-50%)}
+#close .statement{padding-bottom:clamp(36px,6svh,72px)}
+#close h2{font-size:min(4.25vw,66px);line-height:1.08}
+#close h2 span{display:block}
+#close .ways{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:20px 48px;margin-top:28px}
+#close .cta{display:flex;flex-wrap:wrap;gap:12px}
+
+/* beat 2: the lower sheet of the P is the letter */
+#close .letter{padding-block:clamp(40px,3.2vw,48px) clamp(80px,8vw,120px);scroll-margin-top:0;display:grid;gap:48px}
+#close .intro h3{font-size:clamp(34px,4vw,56px);line-height:1.04;letter-spacing:-.022em;font-weight:460}
+#close .intro p{margin-top:20px;color:var(--ivory-2);max-width:40ch}
+#close .tabs{display:none}
+.js #close .tabs{display:flex;flex-wrap:wrap;gap:0 28px;margin-bottom:14px}
+#close .tabs button{position:relative;min-height:48px;padding:0;border:0;background:none;cursor:pointer;color:var(--ivory-2);font:500 18px/1.2 var(--text)}
+#close .tabs button::after{content:"";position:absolute;inset:auto 0 6px;height:3px;background:#fff8ec;clip-path:polygon(0 50%,30% 0,100% 42%,100% 58%,30% 100%);transform:scaleX(0);transform-origin:0 50%;transition:transform .28s var(--ease-ui)}
+#close .tabs [aria-selected=true]{color:#fff8ec}
+#close .tabs [aria-selected=true]::after{transform:none}
+#close .sheet{position:relative;isolation:isolate;color:var(--ink);color-scheme:light;background:var(--paper)}
+#close .shape,#close .blade{display:none;position:absolute;z-index:-1;overflow:visible}
+.js #close .sheet{background:none}
+.js #close .shape,.js #close .blade{display:block}
+#close .shape{inset:0;width:100%;height:100%}
+#close .shape .wide{display:none}
+#close .blade{left:calc(var(--gutter)*-.7);right:calc(var(--gutter)*-.7);top:-8px;width:calc(100% + var(--gutter)*1.4);height:18px}
+#close .page{padding:44px 22px 84px}
+#close .to{display:flex;flex-wrap:wrap;gap:2px 12px;align-items:baseline;font-size:17px;max-width:none}
+#close .to[hidden]{display:none}
+#close .to>span:first-child{color:var(--ink-2)}
+#close [data-contact]{font-weight:600;overflow-wrap:anywhere}
+#close [data-contact]:not(.set){border-bottom:1px dashed var(--ink-2)}
+#close [data-contact] a{display:inline-flex;align-items:center;min-height:44px;margin-left:12px;text-underline-offset:4px}
+#close form{margin-top:22px;scroll-margin-top:210px}
+#close form[hidden]{display:none}
+#close .line{display:flex;flex-wrap:wrap;align-items:baseline;column-gap:10px;padding-top:10px;font:480 clamp(20px,1.8vw,24px)/1.35 var(--display);letter-spacing:-.01em;cursor:text}
+#close .line textarea{flex:1 1 170px;height:44px;min-height:44px;padding:7px 2px 5px;border:0;border-bottom:1.5px solid var(--ink-2);border-radius:0;background:none;resize:none;overflow:hidden;color:var(--ink);font:440 clamp(17px,1.5vw,20px)/1.55 var(--text);letter-spacing:0}
+#close .line textarea::placeholder{color:#5a5449;opacity:1}
+#close .line textarea:focus{outline:none;border-bottom-color:var(--ink);box-shadow:0 2px 0 var(--ink)}
+#close .send{display:none}
+.js #close .send{display:grid;gap:14px;margin-top:32px;justify-items:start}
+#close .copy{background:var(--ink);color:var(--ivory)}
+#close .said{font-size:16px;line-height:1.45;max-width:30ch}
+#close .said:empty{display:none}
+#close .plain{display:block;width:74%;min-height:220px;margin:16px 0 120px;padding:14px;border:1px solid var(--ink-2);background:transparent;color:var(--ink);font:400 16px/1.5 var(--text)}
+#close .plain[hidden]{display:none}
+@media(hover:hover) and (pointer:fine){#close .copy:hover{background:#2c2a26}#close .tabs button:hover{color:#fff8ec}}
+@media(min-width:1000px){
+  #close .letter{grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(48px,7vw,112px)}
+  #close .intro{padding-top:112px}
+  #close .shape .wide{display:block}#close .shape .slim{display:none}
+  #close .blade{left:auto;right:-3%;width:min(94vw,1480px);top:-14px;height:36px}
+  #close .page{padding:58px 0 84px 60px;width:84%}
+  #close .line:nth-child(5){width:94%}#close .line:nth-child(6){width:82%}
+  #close .line textarea{flex-basis:200px}
+}
+
+#close .foot{display:grid;gap:28px 48px;align-items:center;padding-block:40px 56px}
+#close .foot img{width:200px;height:auto;display:block;margin-left:-6px}
+#close .foot nav{display:flex;flex-wrap:wrap;gap:0 28px}
+#close .foot a{display:inline-flex;align-items:center;min-height:44px;text-decoration:none;color:var(--ivory-2)}
+#close .foot p{font-size:15px;line-height:1.5;color:var(--ivory-3);max-width:78ch}
+@media(hover:hover){#close .foot a:hover{color:#fff8ec}}
+@media(min-width:1000px){#close .foot{grid-template-columns:auto 1fr}#close .foot nav{justify-content:flex-end}#close .foot p{grid-column:1/-1}}
+
+@media(max-width:380px){.js #close .tabs{gap:0 18px}#close .tabs button{font-size:16px}}
+@media(max-width:760px){
+  #close .re-form{--top:72px;--m:clamp(230px,84vw,100svh - 470px)}
+  #close h2{text-wrap:pretty}
+  #close h2{font-size:clamp(27px,8vw,46px)}
+  #close h2 span+span{margin-top:.3em}
+  #close .cta{width:100%}#close .cta .btn{flex:1 1 auto}
+}
+.js #close:not(.on) #letter-allocator{display:none}
+#close .nojs{font:600 17px/1.4 var(--text)}

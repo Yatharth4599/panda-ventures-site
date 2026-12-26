@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Panda Ventures</title>
+<meta name="claude:search" content="Landing page for Panda Ventures, a research-led technology investment firm. A 3D ribbon P in warm light comes apart into three layers, Intelligence, Execution and Coordination, as you scroll. Includes an interactive software agent with a spending limit, a regional view, where the firm is cautious, and a public risk ledger. Black and ivory venture capital website.">
+<meta name="description" content="Panda Ventures is a research-led technology investment firm that intends to invest in the infrastructure of an autonomous economy.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#080808">
+<script>/* decided before first paint, so nothing below moves later: js = scripts run, pinned = the scrolling 3D scene fits */
+(d=>{d.classList.add('js');try{window.__gl=!!document.createElement('canvas').getContext('webgl2')}catch(e){window.__gl=false}
+if(__gl&&innerHeight>=560&&!matchMedia('(prefers-reduced-motion: reduce)').matches)d.classList.add('pinned')})(document.documentElement)</script>
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/red-hat-display.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/shell.css">
+<link rel="stylesheet" href="sections/hero/style.css">
+<link rel="stylesheet" href="sections/belief/style.css">
+<link rel="stylesheet" href="sections/layers/style.css">
+<link rel="stylesheet" href="sections/shifts/style.css">
+<link rel="stylesheet" href="sections/economy/style.css">
+<link rel="stylesheet" href="sections/regions/style.css">
+<link rel="stylesheet" href="sections/discipline/style.css">
+<link rel="stylesheet" href="sections/research/style.css">
+<link rel="stylesheet" href="sections/close/style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="nav"><div class="wrap">
+<a class="brand" href="#hero" aria-label="Panda Ventures, top of page"><img class="m" src="assets/mark.svg" alt="" width="36" height="34"><svg class="w" viewBox="0 0 532 151" aria-hidden="true"><path fill="currentColor" d="M-0 74V0H29.9Q39.7 0 46.7 3.1Q53.7 6.3 57.4 12.2Q61.2 18 61.2 26.2Q61.2 34.3 57.4 40.2Q53.7 46 46.7 49.2Q39.7 52.3 29.9 52.3H7L12.7 46.3V74ZM12.7 47.7 7 41.4H29.4Q38.8 41.4 43.6 37.4Q48.4 33.4 48.4 26.2Q48.4 18.9 43.6 14.9Q38.8 10.9 29.4 10.9H7L12.7 4.6ZM99.3 74 132.6 0H145.3L178.7 74H165.3L136.3 6.9H141.4L112.4 74ZM114.3 56.5 117.8 46.3H158.2L161.7 56.5ZM222.1 74V0H232.6L279.7 58H274.4V0H287.1V74H276.6L229.5 16H234.8V74ZM341.2 74V0H373.2Q385.1 0 394.2 4.6Q403.3 9.3 408.3 17.6Q413.4 25.9 413.4 37Q413.4 48.1 408.3 56.4Q403.3 64.7 394.2 69.4Q385.1 74 373.2 74ZM353.9 63H372.5Q381.1 63 387.4 59.8Q393.6 56.5 397.1 50.7Q400.6 44.8 400.6 37Q400.6 29.1 397.1 23.3Q393.6 17.5 387.4 14.2Q381.1 11 372.5 11H353.9ZM451.2 74 484.5 0H497.2L530.6 74H517.2L488.2 6.9H493.3L464.4 74ZM466.2 56.5 469.7 46.3H510.1L513.6 56.5Z"/><path fill="currentColor" opacity=".86" d="M13.8 150 1 121H5.2L17 147.9H14.6L26.5 121H30.4L17.6 150ZM73.3 150V121H93.7V124.4H77.2V146.6H94.2V150ZM76.9 136.9V133.6H91.9V136.9ZM139.6 150V121H142.8L162.1 145.1H160.4V121H164.3V150H161.1L141.8 125.9H143.5V150ZM217.4 150V124.4H207.4V121H231.3V124.4H221.3V150ZM286.3 150.3Q280.6 150.3 277.4 147.1Q274.1 143.8 274.1 137.5V121H278V137.4Q278 142.2 280.2 144.5Q282.4 146.8 286.4 146.8Q290.4 146.8 292.5 144.5Q294.7 142.2 294.7 137.4V121H298.5V137.5Q298.5 143.8 295.3 147.1Q292 150.3 286.3 150.3ZM345.7 150V121H356.9Q362.5 121 365.7 123.7Q368.9 126.3 368.9 131.1Q368.9 134.2 367.5 136.4Q366 138.7 363.3 139.9Q360.6 141.1 356.9 141.1H347.8L349.6 139.3V150ZM365.1 150 357.7 139.5H362L369.4 150ZM349.6 139.7 347.8 137.8H356.8Q360.8 137.8 362.9 136Q365 134.2 365 131.1Q365 127.9 362.9 126.1Q360.8 124.4 356.8 124.4H347.8L349.6 122.5ZM414.2 150V121H434.6V124.4H418.1V146.6H435.2V150ZM417.8 136.9V133.6H432.8V136.9ZM488.9 150.3Q485.5 150.3 482.5 149.3Q479.5 148.3 477.8 146.6L479.3 143.6Q480.9 145 483.5 146Q486.1 147 488.9 147Q491.4 147 493 146.4Q494.6 145.8 495.4 144.7Q496.1 143.7 496.1 142.4Q496.1 140.8 495.2 139.9Q494.2 139 492.7 138.4Q491.1 137.8 489.2 137.4Q487.3 137 485.4 136.4Q483.6 135.9 482 135Q480.4 134.1 479.5 132.7Q478.5 131.2 478.5 128.9Q478.5 126.7 479.7 124.8Q480.9 122.9 483.3 121.8Q485.8 120.7 489.5 120.7Q492.1 120.7 494.5 121.4Q497 122 498.8 123.3L497.5 126.4Q495.6 125.2 493.6 124.6Q491.5 124 489.5 124Q487.1 124 485.5 124.7Q483.9 125.3 483.1 126.4Q482.4 127.4 482.4 128.8Q482.4 130.3 483.3 131.3Q484.3 132.2 485.9 132.7Q487.4 133.3 489.3 133.7Q491.2 134.2 493.1 134.7Q495 135.2 496.5 136.1Q498.1 137 499 138.4Q500 139.9 500 142.1Q500 144.3 498.8 146.2Q497.6 148.1 495.1 149.2Q492.7 150.3 488.9 150.3Z"/></svg></a>
+<ul id="nav-links"><li><a href="#layers">Thesis</a></li><li><a href="#shifts">Why now</a></li><li><a href="#economy">Agent economy</a></li><li><a href="#regions">Regions</a></li><li><a href="#discipline">What we ask</a></li><li><a href="#research">Risks</a></li><li class="only"><a href="#contact">Get in touch</a></li></ul>
+<a class="btn" href="#contact">Get in touch</a>
+<button class="menu" type="button" aria-expanded="false" aria-controls="nav-links">Menu</button>
+</div></header>
+<main id="main">
+<section id="hero" data-host>
+  <div class="mark-slot"><img class="poster" src="assets/mark-front.webp" alt="" width="1600" height="1510"></div>
+  <div class="wrap copy">
+    <h1>Investing in the infrastructure of an autonomous economy</h1>
+    <div class="side">
+      <p class="lede">Software is starting to decide and act, and may come to pay its own way. Panda Ventures is a research-led firm that intends to invest in the companies building what that takes.</p>
+      <div class="cta"><a class="btn" href="#layers">See the thesis</a><a class="btn ghost" href="#letter-founder">For founders</a><a class="btn ghost" href="#letter-allocator">For allocators</a></div>
+    </div>
+  </div>
+</section>
+
+<section id="belief" data-js aria-labelledby="belief-title">
+  <ol class="wrap waves">
+    <li><span class="who">People</span> <span>used machines</span> <span>to move more.</span></li>
+    <li><span class="who">People</span> <span>used computers</span> <span>to process more.</span></li>
+    <li><span class="who">People</span> <span>used the internet</span> <span>to reach further.</span></li>
+    <li><span class="who">People</span> <span>used the cloud</span> <span>to compute at scale.</span></li>
+  </ol>
+  <svg class="blade" viewBox="0 0 1280 62" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+    <defs><linearGradient id="belief-light"><stop stop-color="#fff8ec"/><stop offset=".55" stop-color="#e6dfd5"/><stop offset="1" stop-color="#8f897f"/></linearGradient></defs>
+    <path fill="url(#belief-light)" d="M0 46C340 32 900 16 1280 0V4C900 26 340 52 0 62Z"/>
+  </svg>
+  <h2 id="belief-title"><span class="say">Software acts.</span></h2>
+  <div class="wrap close">
+    <p>Every past wave made people more capable. We believe this one adds a new participant to the economy.</p>
+    <p class="quiet">People do not disappear. What changes is how they work with software and machines.</p>
+  </div>
+</section>
+
+<section data-js id="layers" aria-labelledby="layers-h">
+  <div class="pin" data-host>
+    <div class="mark-slot"></div>
+    <div class="wrap grid">
+      <header class="step overview">
+        <h2 id="layers-h">The mark is the thesis: three layers, one economy</h2>
+        <p class="lede">Picture one software agent. Its job is to keep a warehouse stocked. It needs all three layers to do it.</p>
+      </header>
+      <article class="step" data-pose="intelligence">
+        <img class="still" src="assets/layer-intelligence.webp" alt="" width="900" height="700" loading="lazy">
+        <h3>Intelligence decides</h3>
+        <p class="story">Shelves are running low. The agent reads demand, weighs its suppliers and picks one.</p>
+        <p>Systems that perceive, reason, learn and make decisions.</p>
+        <ul><li>AI-native companies</li><li>Agentic systems</li><li>AI infrastructure</li><li>Vertical AI</li></ul>
+      </article>
+      <article class="step" data-pose="execution">
+        <img class="still" src="assets/layer-execution.webp" alt="" width="900" height="700" loading="lazy">
+        <h3>Execution acts</h3>
+        <p class="story">It places the order, books the delivery and sends a robot to clear the bay.</p>
+        <p>Systems that turn intelligence into work, on screens and on factory floors.</p>
+        <ul><li>Autonomous software</li><li>Robotics and physical AI</li><li>Advanced hardware</li><li>AI-enabled enterprise transformation</li></ul>
+      </article>
+      <article class="step" data-pose="coordination">
+        <img class="still" src="assets/layer-coordination.webp" alt="" width="900" height="700" loading="lazy">
+        <h3>Coordination settles</h3>
+        <p class="story">It proves who it works for, pays within its limit and leaves a record both sides can check.</p>
+        <p>Infrastructure that lets systems, people and markets exchange value.</p>
+        <ul><li>AI × Web3</li><li>Programmable finance</li><li>Confidentiality and verification</li><li>Prediction and information markets</li></ul>
+      </article>
+    </div>
+    <div class="tags" aria-hidden="true"><span data-tag="intelligence"><b>Intelligence</b>decides</span><span data-tag="execution"><b>Execution</b>acts</span><span data-tag="coordination"><b>Coordination</b>settles</span></div>
+    <nav class="wrap rail" aria-label="Three layers"><button type="button" data-go="1">Intelligence</button><button type="button" data-go="2">Execution</button><button type="button" data-go="3">Coordination</button><a href="#shifts" aria-label="Skip ahead">Skip<span>&nbsp;ahead</span></a></nav>
+  </div>
+</section>
+
+<section id="shifts" data-js aria-labelledby="shifts-title">
+  <div class="wrap head">
+    <h2 id="shifts-title">We believe four shifts are arriving at the same point. That is why now.</h2>
+  </div>
+  <div class="flow">
+    <svg class="wide" viewBox="0 0 1280 555" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+      <defs>
+        <linearGradient id="shifts-w" gradientUnits="userSpaceOnUse" x1="0" x2="1120" y1="0" y2="0"><stop stop-color="#1b1a18"/><stop offset=".6" stop-color="#1b1a18"/><stop offset=".74" stop-color="#4a463f"/><stop offset=".88" stop-color="#b9b2a7"/><stop offset="1" stop-color="#fff8ec"/></linearGradient>
+        <linearGradient id="shifts-we" gradientUnits="userSpaceOnUse" x1="0" x2="1120" y1="0" y2="0"><stop stop-color="#3a3732"/><stop offset=".55" stop-color="#8f897f"/><stop offset=".8" stop-color="#fff8ec"/></linearGradient>
+      </defs>
+      <g class="sheets" fill="url(#shifts-w)">
+        <path d="M0 0H700C880 0 900 277.5 1120 277.5C900 277.5 880 132 700 132H0Z"/>
+        <path d="M0 141H700C880 141 900 277.5 1120 277.5C900 277.5 880 273 700 273H0Z"/>
+        <path d="M0 282H700C880 282 900 277.5 1120 277.5C900 277.5 880 414 700 414H0Z"/>
+        <path d="M0 423H700C880 423 900 277.5 1120 277.5C900 277.5 880 555 700 555H0Z"/>
+      </g>
+      <g class="edges" fill="none" stroke="url(#shifts-we)" stroke-width="1.5">
+        <path pathLength="1" d="M0 0.75H700C880 0.75 900 277.5 1120 277.5"/>
+        <path pathLength="1" d="M0 141.75H700C880 141.75 900 277.5 1120 277.5"/>
+        <path pathLength="1" d="M0 282.75H700C880 282.75 900 277.5 1120 277.5"/>
+        <path pathLength="1" d="M0 423.75H700C880 423.75 900 277.5 1120 277.5"/>
+      </g>
+      <path class="beam" fill="#fff8ec" d="M1010 277.5C1100 270.5 1180 267.5 1280 264.5V286.5C1180 286.5 1100 283.5 1010 277.5Z"/>
+    </svg>
+    <span class="sheet s1"></span><span class="sheet s2"></span><span class="sheet s3"></span><span class="sheet s4"></span>
+    <ol class="rows">
+      <li>
+        <div class="turn">
+          <h3><span class="was">AI answers prompts<span class="sr">, then: </span></span> <span class="is">AI carries out the task</span></h3>
+          <p>With tools, memory and planning, newer systems can take on tasks with many steps.</p>
+        </div>
+      </li>
+      <li>
+        <div class="turn">
+          <h3><span class="was">Intelligence stays on screens<span class="sr">, then: </span></span> <span class="is">Intelligence moves real things</span></h3>
+          <p>Better sensing, specialised chips and stronger control systems could take software into physical work.</p>
+        </div>
+      </li>
+      <li>
+        <div class="turn">
+          <h3><span class="was">Money waits for people<span class="sr">, then: </span></span> <span class="is">Money becomes programmable</span></h3>
+          <p>Finance was designed for accounts run by people. Software needs payments it can make and check.</p>
+        </div>
+      </li>
+      <li>
+        <div class="turn">
+          <h3><span class="was">Information is read<span class="sr">, then: </span></span> <span class="is">Information is priced</span></h3>
+          <p>As systems decide more, reliable information gains value. Markets can turn it into prices and signals.</p>
+        </div>
+      </li>
+    </ol>
+    <div class="arrive">
+      <svg class="tall" viewBox="0 0 100 130" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+        <defs>
+          <linearGradient id="shifts-t" gradientUnits="userSpaceOnUse" x1="0" x2="0" y1="0" y2="100"><stop stop-color="#1b1a18"/><stop offset=".45" stop-color="#5d5850"/><stop offset=".75" stop-color="#b9b2a7"/><stop offset="1" stop-color="#fff8ec"/></linearGradient>
+          <linearGradient id="shifts-te" gradientUnits="userSpaceOnUse" x1="0" x2="0" y1="0" y2="100"><stop stop-color="#8f897f"/><stop offset=".7" stop-color="#fff8ec"/></linearGradient>
+        </defs>
+        <g class="sheets" fill="url(#shifts-t)">
+        <path d="M94 0C94 58 88 44 88 100C88 44 97 58 97 0Z"/>
+        <path d="M90.4 0C90.4 58 88 44 88 100C88 44 93.4 58 93.4 0Z"/>
+        <path d="M86.8 0C86.8 58 88 44 88 100C88 44 89.8 58 89.8 0Z"/>
+        <path d="M0 0C0 58 88 44 88 100C88 44 86.2 58 86.2 0Z"/>
+        </g>
+        <g class="edges" fill="none" stroke="url(#shifts-te)" stroke-width=".3">
+        <path pathLength="1" d="M96.85 0C96.85 58 88 44 88 100"/>
+        <path pathLength="1" d="M93.25 0C93.25 58 88 44 88 100"/>
+        <path pathLength="1" d="M89.65 0C89.65 58 88 44 88 100"/>
+        <path pathLength="1" d="M86.05 0C86.05 58 88 44 88 100"/>
+        </g>
+        <path class="beam" fill="#fff8ec" d="M88 86C87.4 102 86.9 116 86.6 130H89.4C89.1 116 88.6 102 88 86Z"/>
+      </svg>
+      <p class="now"><strong>Now</strong> <span>Software can start to act in the economy.</span></p>
+    </div>
+  </div>
+</section>
+
+<section data-js id="economy" aria-labelledby="economy-h">
+<div class="wrap">
+  <div class="top">
+    <h2 id="economy-h">An agent that can pay needs a limit it cannot cross.</h2>
+    <p class="lede">What new financial and coordination infrastructure becomes necessary when software systems become meaningful economic actors?</p>
+  </div>
+
+  <p class="say" role="group" aria-label="The rule your agent follows"><span data-gap>Your agent may pay </span><button type="button" data-kind="named" aria-pressed="true">named suppliers</button><span data-gap> and </span><button type="button" data-kind="agents" aria-pressed="true">other agents</button><span data-gap>, but not </span><button type="button" data-kind="new" aria-pressed="false">new sellers</button><span data-gap>, up to </span><span class="amt"><input type="range" min="50" max="1000" step="50" value="400" aria-label="Most your agent may pay at once" aria-valuetext="$400"><output aria-hidden="true">$400</output></span> at a time.</p>
+  <div class="bar" hidden>
+    <p class="hint">Press a name to allow or block it. Drag the amount or the gap.</p>
+    <button type="button" class="play">Pause</button>
+  </div>
+
+  <div class="bench">
+    <p class="intro">Every payment here meets five checks. The warehouse, its agent and the amounts are made up.</p>
+    <ol class="checks">
+      <li data-stage="identity" class="on"><svg class="arc h" viewBox="0 0 34 300" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0Q34 150 0 300Q27 150 0 0Z"/></svg><svg class="arc v" viewBox="0 0 300 16" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0Q150 16 300 0Q150 11 0 0Z"/></svg>
+        <h3>Identity</h3>
+        <p class="q">Can both sides prove who they are?</p>
+      </li>
+      <li data-stage="permission" class="on">
+        <h3>Permission</h3>
+        <p class="q">Does your rule allow it?</p>
+      </li>
+      <li data-stage="payment" class="on"><svg class="arc h" viewBox="0 0 34 300" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0Q34 150 0 300Q27 150 0 0Z"/></svg><svg class="arc v" viewBox="0 0 300 16" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0Q150 16 300 0Q150 11 0 0Z"/></svg>
+        <h3>Payment</h3>
+        <p class="q">Can software send the money?</p>
+      </li>
+      <li data-stage="verification"><svg class="arc h" viewBox="0 0 34 300" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0Q34 150 0 300Q27 150 0 0Z"/></svg><svg class="arc v" viewBox="0 0 300 16" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0Q150 16 300 0Q150 11 0 0Z"/></svg>
+        <h3>Verification</h3>
+        <p class="q">Did you get what you paid for?</p>
+      </li>
+      <li data-stage="settlement"><svg class="arc h" viewBox="0 0 34 300" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0Q34 150 0 300Q27 150 0 0Z"/></svg><svg class="arc v" viewBox="0 0 300 16" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0Q150 16 300 0Q150 11 0 0Z"/></svg>
+        <h3>Settlement</h3>
+        <p class="q">Is it final for both sides?</p>
+      </li>
+    </ol>
+    <div class="lane" aria-hidden="true">
+      <svg class="defs" width="0" height="0"><defs>
+        <linearGradient id="eco-h" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#fff8ec"/><stop offset=".12" stop-color="#b9b2a7"/><stop offset=".5" stop-color="#4d483f"/><stop offset="1" stop-color="#080808"/></linearGradient>
+        <linearGradient id="eco-v" x1="1" y1="0" x2="0" y2="0"><stop offset="0" stop-color="#fff8ec"/><stop offset=".12" stop-color="#b9b2a7"/><stop offset=".5" stop-color="#4d483f"/><stop offset="1" stop-color="#080808"/></linearGradient>
+      </defs></svg>
+      <div class="pays">
+        <div class="pay s-rest" style="--a:180"><svg class="h" viewBox="0 0 100 100" preserveAspectRatio="none"><path class="lit" d="M0 50Q50-50 100 50Q50 150 0 50Z"/><path class="hol" d="M0 50Q50-50 100 50Q50 150 0 50Z"/></svg><svg class="v" viewBox="0 0 100 100" preserveAspectRatio="none"><path class="lit" d="M50 0Q150 50 50 100Q-50 50 50 0Z"/><path class="hol" d="M50 0Q150 50 50 100Q-50 50 50 0Z"/></svg><p class="tag"><b>Compute, $180</b><span>Settled</span></p></div>
+        <div class="pay s-jam hollow big" style="--a:900"><svg class="h" viewBox="0 0 100 100" preserveAspectRatio="none"><path class="lit" d="M0 50Q50-50 100 50Q50 150 0 50Z"/><path class="hol" d="M0 50Q50-50 100 50Q50 150 0 50Z"/></svg><svg class="v" viewBox="0 0 100 100" preserveAspectRatio="none"><path class="lit" d="M50 0Q150 50 50 100Q-50 50 50 0Z"/><path class="hol" d="M50 0Q150 50 50 100Q-50 50 50 0Z"/></svg><p class="tag"><b>Stock, $900</b><span>Refused. $500 over your limit.</span></p></div>
+        <div class="pay s-go" style="--a:240"><svg class="h" viewBox="0 0 100 100" preserveAspectRatio="none"><path class="lit" d="M0 50Q50-50 100 50Q50 150 0 50Z"/><path class="hol" d="M0 50Q50-50 100 50Q50 150 0 50Z"/></svg><svg class="v" viewBox="0 0 100 100" preserveAspectRatio="none"><path class="lit" d="M50 0Q150 50 50 100Q-50 50 50 0Z"/><path class="hol" d="M50 0Q150 50 50 100Q-50 50 50 0Z"/></svg><p class="tag"><b>Delivery slot, $240</b><span>Checking the booking</span></p></div>
+      </div>
+      <div class="jaws"><div class="jaw a"><svg class="h" viewBox="0 0 96 180"><path d="M54 0C48 60 22 100 2 162C-1 174 4 180 14 180L82 180C92 180 97 174 94 162C82 100 68 60 62 0Z" fill="url(#eco-h)"/><path class="grip" d="M31 160h34M31 167h34"/></svg><svg class="v" viewBox="0 0 160 52"><path d="M0 22C60 18 100 8 144 1C154-1 160 4 160 12L160 40C160 48 154 53 144 51C100 44 60 34 0 30Z" fill="url(#eco-v)"/><path class="grip" d="M142 17v18M149 17v18"/></svg></div><div class="jaw b"><svg class="h" viewBox="0 0 96 180"><path d="M54 0C48 60 22 100 2 162C-1 174 4 180 14 180L82 180C92 180 97 174 94 162C82 100 68 60 62 0Z" fill="url(#eco-h)"/><path class="grip" d="M31 160h34M31 167h34"/></svg><svg class="v" viewBox="0 0 160 52"><path d="M0 22C60 18 100 8 144 1C154-1 160 4 160 12L160 40C160 48 154 53 144 51C100 44 60 34 0 30Z" fill="url(#eco-v)"/><path class="grip" d="M142 17v18M149 17v18"/></svg></div></div>
+    </div>
+    <p class="cap" aria-hidden="true"><b>Stock, $900</b><span>Refused. $500 over your limit.</span></p>
+  </div>
+
+  <div class="foot">
+    <div class="log sr">
+      <h3>Latest verdicts</h3>
+      <ul aria-live="off">
+        <li><b>Stock, $900</b><span>Known. Not allowed. $500 over your limit. Nothing was paid.</span></li>
+        <li><b>Delivery slot, $240</b><span>Known. Allowed. Paid. Checking the slot was booked.</span></li>
+        <li><b>Compute, $180</b><span>Known. Allowed. Paid. Proved. Settled.</span></li>
+      </ul>
+    </div>
+    <div class="honest">
+      <h3>Not every payment needs a blockchain.</h3>
+      <p>We ask whether the product would be materially weaker without one. Where another architecture solves the problem better, we are open to it. Token speculation is not why we look here.</p>
+    </div>
+    <div class="areas">
+      <h3>What we intend to research here</h3>
+      <p>Agent identity and permissions, agentic payments, stablecoin infrastructure, verifiable execution, privacy infrastructure and machine-to-machine settlement.</p>
+    </div>
+  </div>
+</div>
+</section>
+
+<section data-js id="regions" aria-labelledby="regions-h">
+<div class="wrap head">
+<h2 id="regions-h">These ecosystems are not interchangeable.</h2>
+<div class="intro">
+<p class="lede">We intend to invest globally, with particular attention to Asia-Pacific. Each ecosystem has different strengths, and they point our research to different layers.</p>
+<p class="key">Each thread is one strength, drawn to the layer we expect to study it under. Dimmer strengths are not tied to one layer. This is not a ranking, and it does not limit where we look.</p>
+</div>
+</div>
+<div class="board">
+<div class="list">
+<div class="eco" data-r="na" data-links="i">
+<svg class="slice" viewBox="0 0 76 100" preserveAspectRatio="none" aria-hidden="true"><path data-r="na" data-l="i" d="M82 13C38 13 2 21 2 59V100.5h1.8V59C3.8 22.5 39.8 14.5 82 14.5ZM82 18C39.4 18 4.5 26 4.5 64V100.5h1.8V64C6.3 27.5 41.2 19.5 82 19.5ZM82 23C40.8 23 7 31 7 69V100.5h1.8V69C8.8 32.5 42.5 24.5 82 24.5Z"/></svg>
+<h3><button type="button" aria-pressed="false" aria-describedby="rg-na">North America</button></h3>
+<p id="rg-na"><span data-l="i">Frontier AI research</span>, <span data-l="i">software infrastructure</span>, <span data-l="i">advanced computing</span>, <span class="loose">venture-backed technology</span>.<span class="sr"> Threads lead to Intelligence: frontier AI research, software infrastructure, advanced computing.</span></p>
+</div>
+<div class="group"><svg class="slice" viewBox="0 0 76 100" preserveAspectRatio="none" aria-hidden="true"><path data-r="na" data-l="i" d="M2 0h1.8V100.5h-1.8ZM4.5 0h1.8V100.5h-1.8ZM7 0h1.8V100.5h-1.8Z"/></svg><p id="rg-apac">Asia-Pacific</p></div>
+<ul aria-labelledby="rg-apac">
+<li class="eco" data-r="in" data-links="i">
+<svg class="slice" viewBox="0 0 76 100" preserveAspectRatio="none" aria-hidden="true"><path data-r="na" data-l="i" d="M2 0h1.8V100.5h-1.8ZM4.5 0h1.8V100.5h-1.8ZM7 0h1.8V100.5h-1.8Z"/><path data-r="in" data-l="i" d="M82 13C42.1 13 9.5 21 9.5 59V100.5h1.8V59C11.3 22.5 43.9 14.5 82 14.5Z"/></svg>
+<h3><button type="button" aria-pressed="false" aria-describedby="rg-in">India</button></h3>
+<p id="rg-in"><span data-l="i">AI applications</span>, <span class="loose">software</span>, <span class="loose">enterprise technology</span>, <span class="loose">digital infrastructure</span>, <span class="loose">engineering talent</span>.<span class="sr"> Threads lead to Intelligence: AI applications.</span></p>
+</li>
+<li class="eco" data-r="cn" data-links="i e">
+<svg class="slice" viewBox="0 0 76 100" preserveAspectRatio="none" aria-hidden="true"><path data-r="na" data-l="i" d="M2 0h1.8V100.5h-1.8ZM4.5 0h1.8V100.5h-1.8ZM7 0h1.8V100.5h-1.8Z"/><path data-r="in" data-l="i" d="M9.5 0h1.8V100.5h-1.8Z"/><path data-r="cn" data-l="i" d="M82 13C43.5 13 12 21 12 59V100.5h1.8V59C13.8 22.5 45.3 14.5 82 14.5Z"/><path data-r="cn" data-l="e" d="M82 18C48.7 18 21.5 26 21.5 64V100.5h1.8V64C23.3 27.5 50.5 19.5 82 19.5ZM82 23C50.1 23 24 31 24 69V100.5h1.8V69C25.8 32.5 51.9 24.5 82 24.5ZM82 28C51.5 28 26.5 36 26.5 74V100.5h1.8V74C28.3 37.5 53.3 29.5 82 29.5ZM82 33C52.9 33 29 41 29 79V100.5h1.8V79C30.8 42.5 54.7 34.5 82 34.5ZM82 38C54.2 38 31.5 46 31.5 84V100.5h1.8V84C33.3 47.5 56 39.5 82 39.5Z"/></svg>
+<h3><button type="button" aria-pressed="false" aria-describedby="rg-cn">China</button></h3>
+<p id="rg-cn"><span data-l="i">AI applications</span>, <span data-l="e">manufacturing</span>, <span data-l="e">robotics</span>, <span data-l="e">hardware</span>, <span data-l="e">industrial automation</span>, <span data-l="e">supply-chain infrastructure</span>.<span class="sr"> Threads lead to Intelligence: AI applications. Execution: manufacturing, robotics, hardware, industrial automation, supply-chain infrastructure.</span></p>
+</li>
+<li class="eco" data-r="jk" data-links="e">
+<svg class="slice" viewBox="0 0 76 100" preserveAspectRatio="none" aria-hidden="true"><path data-r="na" data-l="i" d="M2 0h1.8V100.5h-1.8ZM4.5 0h1.8V100.5h-1.8ZM7 0h1.8V100.5h-1.8Z"/><path data-r="in" data-l="i" d="M9.5 0h1.8V100.5h-1.8Z"/><path data-r="cn" data-l="i" d="M12 0h1.8V100.5h-1.8Z"/><path data-r="cn" data-l="e" d="M21.5 0h1.8V100.5h-1.8ZM24 0h1.8V100.5h-1.8ZM26.5 0h1.8V100.5h-1.8ZM29 0h1.8V100.5h-1.8ZM31.5 0h1.8V100.5h-1.8Z"/><path data-r="jk" data-l="e" d="M82 13C55.6 13 34 21 34 59V100.5h1.8V59C35.8 22.5 57.4 14.5 82 14.5ZM82 18C57 18 36.5 26 36.5 64V100.5h1.8V64C38.3 27.5 58.8 19.5 82 19.5ZM82 23C58.4 23 39 31 39 69V100.5h1.8V69C40.8 32.5 60.1 24.5 82 24.5ZM82 28C59.7 28 41.5 36 41.5 74V100.5h1.8V74C43.3 37.5 61.5 29.5 82 29.5ZM82 33C61.1 33 44 41 44 79V100.5h1.8V79C45.8 42.5 62.9 34.5 82 34.5Z"/></svg>
+<h3><button type="button" aria-pressed="false" aria-describedby="rg-jk">Japan and South Korea</button></h3>
+<p id="rg-jk"><span data-l="e">Advanced hardware</span>, <span data-l="e">robotics</span>, <span data-l="e">industrial technology</span>, <span data-l="e">semiconductors</span>, <span data-l="e">specialised manufacturing</span>.<span class="sr"> Threads lead to Execution: advanced hardware, robotics, industrial technology, semiconductors, specialised manufacturing.</span></p>
+</li>
+<li class="eco" data-r="sea" data-links="e c">
+<svg class="slice" viewBox="0 0 76 100" preserveAspectRatio="none" aria-hidden="true"><path data-r="na" data-l="i" d="M2 0h1.8V100.5h-1.8ZM4.5 0h1.8V100.5h-1.8ZM7 0h1.8V100.5h-1.8Z"/><path data-r="in" data-l="i" d="M9.5 0h1.8V100.5h-1.8Z"/><path data-r="cn" data-l="i" d="M12 0h1.8V100.5h-1.8Z"/><path data-r="cn" data-l="e" d="M21.5 0h1.8V100.5h-1.8ZM24 0h1.8V100.5h-1.8ZM26.5 0h1.8V100.5h-1.8ZM29 0h1.8V100.5h-1.8ZM31.5 0h1.8V100.5h-1.8Z"/><path data-r="jk" data-l="e" d="M34 0h1.8V100.5h-1.8ZM36.5 0h1.8V100.5h-1.8ZM39 0h1.8V100.5h-1.8ZM41.5 0h1.8V100.5h-1.8ZM44 0h1.8V100.5h-1.8Z"/><path data-r="sea" data-l="e" d="M82 13C62.5 13 46.5 21 46.5 59V100.5h1.8V59C48.3 22.5 64.3 14.5 82 14.5Z"/><path data-r="sea" data-l="c" d="M82 18C67.7 18 56 26 56 64V100.5h1.8V64C57.8 27.5 69.5 19.5 82 19.5ZM82 23C69.1 23 58.5 31 58.5 69V100.5h1.8V69C60.3 32.5 70.9 24.5 82 24.5ZM82 28C70.5 28 61 36 61 74V100.5h1.8V74C62.8 37.5 72.2 29.5 82 29.5Z"/></svg>
+<h3><button type="button" aria-pressed="false" aria-describedby="rg-sea">Southeast Asia</button></h3>
+<p id="rg-sea"><span data-l="e">Logistics</span>, <span data-l="c">payments</span>, <span data-l="c">digital financial services</span>, <span data-l="c">market infrastructure</span>, <span class="loose">enterprise software</span>.<span class="sr"> Threads lead to Execution: logistics. Coordination: payments, digital financial services, market infrastructure.</span></p>
+</li>
+<li class="eco" data-r="sg" data-links="c">
+<svg class="slice" viewBox="0 0 76 100" preserveAspectRatio="none" aria-hidden="true"><path data-r="na" data-l="i" d="M2 0h1.8V100.5h-1.8ZM4.5 0h1.8V100.5h-1.8ZM7 0h1.8V100.5h-1.8Z"/><path data-r="in" data-l="i" d="M9.5 0h1.8V100.5h-1.8Z"/><path data-r="cn" data-l="i" d="M12 0h1.8V100.5h-1.8Z"/><path data-r="cn" data-l="e" d="M21.5 0h1.8V100.5h-1.8ZM24 0h1.8V100.5h-1.8ZM26.5 0h1.8V100.5h-1.8ZM29 0h1.8V100.5h-1.8ZM31.5 0h1.8V100.5h-1.8Z"/><path data-r="jk" data-l="e" d="M34 0h1.8V100.5h-1.8ZM36.5 0h1.8V100.5h-1.8ZM39 0h1.8V100.5h-1.8ZM41.5 0h1.8V100.5h-1.8ZM44 0h1.8V100.5h-1.8Z"/><path data-r="sea" data-l="e" d="M46.5 0h1.8V100.5h-1.8Z"/><path data-r="sea" data-l="c" d="M56 0h1.8V100.5h-1.8ZM58.5 0h1.8V100.5h-1.8ZM61 0h1.8V100.5h-1.8Z"/><path data-r="sg" data-l="c" d="M82 13C71.8 13 63.5 21 63.5 59V100.5h1.8V59C65.3 22.5 73.6 14.5 82 14.5ZM82 18C73.2 18 66 26 66 64V100.5h1.8V64C67.8 27.5 75 19.5 82 19.5Z"/></svg>
+<h3><button type="button" aria-pressed="false" aria-describedby="rg-sg">Singapore</button></h3>
+<p id="rg-sg"><span data-l="c">Financial infrastructure</span>, <span data-l="c">investment networks</span>, <span class="loose">technology businesses</span>, <span class="loose">international operations</span>.<span class="sr"> Threads lead to Coordination: financial infrastructure, investment networks.</span></p>
+</li>
+<li class="eco" data-r="hk" data-links="c">
+<svg class="slice" viewBox="0 0 76 100" preserveAspectRatio="none" aria-hidden="true"><path data-r="na" data-l="i" d="M2 0h1.8V100.5h-1.8ZM4.5 0h1.8V100.5h-1.8ZM7 0h1.8V100.5h-1.8Z"/><path data-r="in" data-l="i" d="M9.5 0h1.8V100.5h-1.8Z"/><path data-r="cn" data-l="i" d="M12 0h1.8V100.5h-1.8Z"/><path data-r="cn" data-l="e" d="M21.5 0h1.8V100.5h-1.8ZM24 0h1.8V100.5h-1.8ZM26.5 0h1.8V100.5h-1.8ZM29 0h1.8V100.5h-1.8ZM31.5 0h1.8V100.5h-1.8Z"/><path data-r="jk" data-l="e" d="M34 0h1.8V100.5h-1.8ZM36.5 0h1.8V100.5h-1.8ZM39 0h1.8V100.5h-1.8ZM41.5 0h1.8V100.5h-1.8ZM44 0h1.8V100.5h-1.8Z"/><path data-r="sea" data-l="e" d="M46.5 0h1.8V100.5h-1.8Z"/><path data-r="sea" data-l="c" d="M56 0h1.8V100.5h-1.8ZM58.5 0h1.8V100.5h-1.8ZM61 0h1.8V100.5h-1.8Z"/><path data-r="sg" data-l="c" d="M63.5 0h1.8V100.5h-1.8ZM66 0h1.8V100.5h-1.8Z"/><path data-r="hk" data-l="c" d="M82 13C74.6 13 68.5 21 68.5 59V100.5h1.8V59C70.3 22.5 76.4 14.5 82 14.5ZM82 18C76 18 71 26 71 64V100.5h1.8V64C72.8 27.5 77.8 19.5 82 19.5ZM82 23C77.3 23 73.5 31 73.5 69V100.5h1.8V69C75.3 32.5 79.1 24.5 82 24.5Z"/></svg>
+<h3><button type="button" aria-pressed="false" aria-describedby="rg-hk">Hong Kong</button></h3>
+<p id="rg-hk"><span data-l="c">Digital financial infrastructure</span>, <span data-l="c">regional financial markets</span>, <span data-l="c">international capital networks</span>.<span class="sr"> Threads lead to Coordination: digital financial infrastructure, regional financial markets, international capital networks.</span></p>
+</li>
+</ul>
+</div>
+<div class="out">
+<svg class="threads" viewBox="0 0 1000 660" preserveAspectRatio="none" aria-hidden="true">
+<defs>
+<linearGradient id="rg-i" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="1000" y2="0"><stop offset="0" stop-opacity=".45"/><stop offset=".42" stop-opacity=".95"/><stop offset=".72" stop-opacity=".8"/><stop offset="1" stop-opacity=".16"/></linearGradient>
+<linearGradient id="rg-e" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="1000" y2="0"><stop offset="0" stop-opacity=".45"/><stop offset=".42"/><stop offset="1"/></linearGradient>
+</defs>
+<path data-r="na" data-l="i" d="M0 33.5C240 33.5 280 132 540 132C740 132 885 52 1000 -205V-177.6C890 64 742 137.9 540 137.9C280 137.9 240 35.2 0 35.2ZM0 42C240 42 280 139.2 540 139.2C740 139.2 890 64 1000 -178V-150.6C895 76 742 145.1 540 145.1C280 145.1 240 43.7 0 43.7ZM0 50.5C240 50.5 280 146.4 540 146.4C740 146.4 895 76 1000 -151V-123.6C900 88 742 152.3 540 152.3C280 152.3 240 52.2 0 52.2Z"/>
+<path data-r="in" data-l="i" d="M0 198C240 198 280 153.6 540 153.6C740 153.6 900 88 1000 -124V-96.6C905 100 742 159.5 540 159.5C280 159.5 240 199.7 0 199.7Z"/>
+<path data-r="cn" data-l="i" d="M0 260.8C240 260.8 280 160.8 540 160.8C740 160.8 905 100 1000 -97V-69.6C910 112 742 166.7 540 166.7C280 166.7 240 262.4 0 262.4Z"/>
+<path data-r="cn" data-l="e" d="M0 269.2C240 269.2 280 316 540 316C720 316 860 305 1000 290V297.4C860 312.4 720 321.9 540 321.9C280 321.9 240 270.9 0 270.9ZM0 277.8C240 277.8 280 323.2 540 323.2C720 323.2 860 312 1000 297V304.4C860 319.4 720 329.1 540 329.1C280 329.1 240 279.4 0 279.4ZM0 286.2C240 286.2 280 330.4 540 330.4C720 330.4 860 319 1000 304V311.4C860 326.4 720 336.3 540 336.3C280 336.3 240 287.9 0 287.9ZM0 294.8C240 294.8 280 337.6 540 337.6C720 337.6 860 326 1000 311V318.4C860 333.4 720 343.5 540 343.5C280 343.5 240 296.4 0 296.4ZM0 303.2C240 303.2 280 344.8 540 344.8C720 344.8 860 333 1000 318V325.4C860 340.4 720 350.7 540 350.7C280 350.7 240 304.9 0 304.9Z"/>
+<path data-r="jk" data-l="e" d="M0 349C240 349 280 352 540 352C720 352 860 340 1000 325V332.4C860 347.4 720 357.9 540 357.9C280 357.9 240 350.7 0 350.7ZM0 357.5C240 357.5 280 359.2 540 359.2C720 359.2 860 347 1000 332V339.4C860 354.4 720 365.1 540 365.1C280 365.1 240 359.2 0 359.2ZM0 366C240 366 280 366.4 540 366.4C720 366.4 860 354 1000 339V346.4C860 361.4 720 372.3 540 372.3C280 372.3 240 367.7 0 367.7ZM0 374.5C240 374.5 280 373.6 540 373.6C720 373.6 860 361 1000 346V353.4C860 368.4 720 379.5 540 379.5C280 379.5 240 376.2 0 376.2ZM0 383C240 383 280 380.8 540 380.8C720 380.8 860 368 1000 353V360.4C860 375.4 720 386.7 540 386.7C280 386.7 240 384.7 0 384.7Z"/>
+<path data-r="sea" data-l="e" d="M0 437.2C240 437.2 280 388 540 388C720 388 860 375 1000 360V367.4C860 382.4 720 393.9 540 393.9C280 393.9 240 438.9 0 438.9Z"/>
+<path data-r="sea" data-l="c" d="M0 445.8C240 445.8 280 500 540 500C730 500 900 560 1000 718V742.4C895 571 728 505.9 540 505.9C280 505.9 240 447.4 0 447.4ZM0 454.2C240 454.2 280 507.2 540 507.2C730 507.2 895 571 1000 742V766.4C890 582 728 513.1 540 513.1C280 513.1 240 455.9 0 455.9ZM0 462.8C240 462.8 280 514.4 540 514.4C730 514.4 890 582 1000 766V790.4C885 593 728 520.3 540 520.3C280 520.3 240 464.4 0 464.4Z"/>
+<path data-r="sg" data-l="c" d="M0 529.8C240 529.8 280 521.6 540 521.6C730 521.6 885 593 1000 790V814.4C880 604 728 527.5 540 527.5C280 527.5 240 531.5 0 531.5ZM0 538.2C240 538.2 280 528.8 540 528.8C730 528.8 880 604 1000 814V838.4C875 615 728 534.7 540 534.7C280 534.7 240 540 0 540Z"/>
+<path data-r="hk" data-l="c" d="M0 609.5C240 609.5 280 536 540 536C730 536 875 615 1000 838V862.4C870 626 728 541.9 540 541.9C280 541.9 240 611.2 0 611.2ZM0 618C240 618 280 543.2 540 543.2C730 543.2 870 626 1000 862V886.4C865 637 728 549.1 540 549.1C280 549.1 240 619.7 0 619.7ZM0 626.5C240 626.5 280 550.4 540 550.4C730 550.4 865 637 1000 886V910.4C860 648 728 556.3 540 556.3C280 556.3 240 628.2 0 628.2Z"/>
+</svg>
+<div class="foot">
+<svg class="fan" viewBox="0 0 345.5 100" preserveAspectRatio="none" aria-hidden="true"><path data-r="na" data-l="i" d="M2 0C2 46 2 34 2 100H10.2C10.2 34 3.8 46 3.8 0ZM4.5 0C4.5 46 10 34 10 100H18.1C18.1 34 6.3 46 6.3 0ZM7 0C7 46 18 34 18 100H26.1C26.1 34 8.8 46 8.8 0Z"/><path data-r="in" data-l="i" d="M9.5 0C9.5 46 26 34 26 100H34.1C34.1 34 11.3 46 11.3 0Z"/><path data-r="cn" data-l="i" d="M12 0C12 46 34 34 34 100H42.1C42.1 34 13.8 46 13.8 0Z"/><path data-r="cn" data-l="e" d="M21.5 0C21.5 46 122 34 122 100H130.2C130.2 34 23.3 46 23.3 0ZM24 0C24 46 130 34 130 100H138.2C138.2 34 25.8 46 25.8 0ZM26.5 0C26.5 46 138 34 138 100H146.2C146.2 34 28.3 46 28.3 0ZM29 0C29 46 146 34 146 100H154.2C154.2 34 30.8 46 30.8 0ZM31.5 0C31.5 46 154 34 154 100H162.2C162.2 34 33.3 46 33.3 0Z"/><path data-r="jk" data-l="e" d="M34 0C34 46 162 34 162 100H170.2C170.2 34 35.8 46 35.8 0ZM36.5 0C36.5 46 170 34 170 100H178.2C178.2 34 38.3 46 38.3 0ZM39 0C39 46 178 34 178 100H186.2C186.2 34 40.8 46 40.8 0ZM41.5 0C41.5 46 186 34 186 100H194.2C194.2 34 43.3 46 43.3 0ZM44 0C44 46 194 34 194 100H202.2C202.2 34 45.8 46 45.8 0Z"/><path data-r="sea" data-l="e" d="M46.5 0C46.5 46 202 34 202 100H210.2C210.2 34 48.3 46 48.3 0Z"/><path data-r="sea" data-l="c" d="M56 0C56 46 226 34 226 100H234.2C234.2 34 57.8 46 57.8 0ZM58.5 0C58.5 46 234 34 234 100H242.2C242.2 34 60.3 46 60.3 0ZM61 0C61 46 242 34 242 100H250.2C250.2 34 62.8 46 62.8 0Z"/><path data-r="sg" data-l="c" d="M63.5 0C63.5 46 250 34 250 100H258.1C258.1 34 65.3 46 65.3 0ZM66 0C66 46 258 34 258 100H266.1C266.1 34 67.8 46 67.8 0Z"/><path data-r="hk" data-l="c" d="M68.5 0C68.5 46 266 34 266 100H274.1C274.1 34 70.3 46 70.3 0ZM71 0C71 46 274 34 274 100H282.1C282.1 34 72.8 46 72.8 0ZM73.5 0C73.5 46 282 34 282 100H290.1C290.1 34 75.3 46 75.3 0Z"/></svg>
+<ul class="layers" aria-label="The three layers">
+<li class="layer i" data-l="i"><h3><button type="button" aria-pressed="false">Intelligence</button></h3><p>Systems that decide</p></li>
+<li class="layer e" data-l="e"><h3><button type="button" aria-pressed="false">Execution</button></h3><p>Systems that act</p></li>
+<li class="layer c" data-l="c"><h3><button type="button" aria-pressed="false">Coordination</button></h3><p>Systems that verify and pay</p></li>
+</ul>
+</div>
+</div>
+</div>
+</section>
+
+<section data-js id="discipline" class="paper" aria-labelledby="discipline-h">
+  <div class="sheet"><div class="wrap">
+    <div class="say">
+      <h2 id="discipline-h">We intend to say no, and to say why.</h2>
+      <p class="lede">Using the language of AI, Web3 or robotics is not a reason to invest. These are the questions we intend to ask.</p>
+    </div>
+    <dl class="asks">
+      <div><dt>Differentiation</dt><dd>What can you do that others using the same model cannot?</dd></div>
+      <div><dt>Market</dt><dd>Who needs this badly enough to change how they work?</dd></div>
+      <div><dt>Founders</dt><dd>What evidence would change your mind?</dd></div>
+      <div><dt>Value capture</dt><dd>If this works, do you get paid, or does someone else?</dd></div>
+      <div><dt>Distribution</dt><dd>How does it reach customers, and why do they keep using it?</dd></div>
+      <div><dt>Defensibility</dt><dd>What still protects you once a larger rival copies it?</dd></div>
+    </dl>
+    <p class="hw"><strong>Building hardware?</strong> We also ask whether it can be made reliably, whether it is measurably better or cheaper, whether the unit economics work, and who will deploy it.</p>
+    <p class="hw"><strong>What do we value in founders?</strong> Deep knowledge of the problem, intellectual honesty, speed, the ability to recruit, and a willingness to change with the evidence.</p>
+  </div></div>
+  <div class="edge" aria-hidden="true"></div>
+  <h3 class="sr">Where we are cautious</h3>
+  <ul class="cuts">
+    <li><p class="no">Access to a public model is not an advantage.</p><p class="why">We are cautious about companies whose only edge is a model or interface anyone can use.</p></li>
+    <li><p class="no">Clever technology still needs a customer.</p><p class="why">Technical novelty is not enough without a credible path to adoption.</p></li>
+    <li><p class="no">A rising token price is not a business.</p><p class="why">A token or a chain should have a clear functional or economic purpose.</p></li>
+    <li><p class="no">Margins cannot be a plan for later.</p><p class="why">We look for a credible path to margins, retention and sustainable revenue.</p></li>
+    <li><p class="no">A price should not assume what is yet to be shown.</p><p class="why">The money a company needs should also fit its potential returns.</p></li>
+  </ul>
+</section>
+
+<section data-js id="research" aria-labelledby="research-h">
+  <div class="wrap">
+    <header>
+      <h2 id="research-h">Our thesis is one long sentence. <span>Here are eight places it could break.</span></h2>
+      <p class="lede">Each clause carries a risk. <span class="hint">Choose any clause and see where the light stops.</span></p>
+    </header>
+    <ol class="sentence">
+      <li style="--i:0"><button type="button" class="clause" aria-pressed="false" aria-describedby="risk-1">AI keeps improving,</button><p id="risk-1">AI may improve more slowly than we expect, or in ways nobody pays for.</p></li>
+      <li style="--i:1"><button type="button" class="clause" aria-pressed="false" aria-describedby="risk-2">advantages survive cheap models,</button><p id="risk-2">Open models and competing providers may reduce pricing power and weaken an early lead.</p></li>
+      <li style="--i:2"><button type="button" class="clause" aria-pressed="false" aria-describedby="risk-3">businesses trust software to act,</button><p id="risk-3">Integration costs, trust, regulation or plain complexity may slow them down.</p></li>
+      <li style="--i:3"><button type="button" class="clause" aria-pressed="false" aria-describedby="risk-4">hardware earns its cost,</button><p id="risk-4">Robotics and hardware may need far more capital and time than software.</p></li>
+      <li style="--i:4"><button type="button" class="clause" aria-pressed="false" aria-describedby="risk-5">new markets find liquidity,</button><p id="risk-5">New markets may never build the liquidity or distribution to last.</p></li>
+      <li style="--i:5"><button type="button" class="clause" aria-pressed="false" aria-describedby="risk-6">the rules leave room,</button><p id="risk-6">Law on AI, digital assets, prediction markets and automated finance may change.</p></li>
+      <li style="--i:6"><button type="button" class="clause" aria-pressed="false" aria-describedby="risk-7">borders stay open enough,</button><p id="risk-7">Geopolitics may affect cross-border investment, technology, data and supply chains.</p></li>
+      <li style="--i:7"><button type="button" class="clause" aria-pressed="false" aria-describedby="risk-8">and the price is sensible.</button><p id="risk-8">Excitement may push entry prices past the point of a good return.</p></li>
+    </ol>
+    <div class="tests">
+      <div class="how">
+        <h3>Six kinds of research we intend to do before we invest</h3>
+        <p class="six">Technology, market, competition, economics, geography and founders.</p>
+      </div>
+      <div class="aim">
+        <p>We aim to understand a shift before it becomes consensus. The technology needs an economic purpose, and conviction needs evidence. We think long term, and look for upside meaningfully greater than the capital at risk.</p>
+        <p>We intend to study AI, programmable finance, robotics and hardware as connected systems, with a view from Asia-Pacific and a global mandate. That is an advantage we still have to demonstrate.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section data-js id="close" aria-labelledby="close-h">
+  <div class="re-form" data-host>
+    <div class="mark-slot"><img class="poster" src="assets/mark-front.webp" alt="" width="1600" height="1510" loading="lazy"></div>
+    <div class="wrap statement">
+      <h2 id="close-h"><span>Intelligence becomes productive.</span> <span>Execution becomes increasingly autonomous.</span> <span>Coordination becomes programmable.</span></h2>
+      <div class="ways">
+        <p class="lede">We intend to fund the foundations of that world.</p>
+        <div class="cta"><a class="btn" href="#letter-founder">I am a founder</a><a class="btn ghost" href="#letter-allocator">I allocate or co-invest</a></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="letter wrap" id="contact">
+    <div class="intro">
+      <h3>Start with the argument</h3>
+      <p>Tell us where you agree and where you do not. We expect our own thesis to be questioned too.</p>
+      <p>Fill in the letter, copy it, and send it from your own email. This page does not send or store what you type.</p>
+      <p data-pending>The address to send it to will be added here before launch.</p>
+    </div>
+    <div class="desk">
+      <div class="tabs" role="tablist" aria-label="Who is writing">
+        <button type="button" role="tab" id="tab-founder" aria-controls="letter-founder" aria-selected="true">Founder</button>
+        <button type="button" role="tab" id="tab-allocator" aria-controls="letter-allocator" aria-selected="false" tabindex="-1">Allocator or co-investor</button>
+      </div>
+      <div class="sheet">
+        <svg class="blade" viewBox="0 0 1280 40" preserveAspectRatio="none" aria-hidden="true"><path d="M0 34C300 25 640 14 1280 0C900 27 420 42 0 34Z" fill="#fff8ec"/></svg>
+        <svg class="shape" viewBox="0 0 600 640" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="close-g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff8ec"/><stop offset=".45" stop-color="#e6dfd5"/><stop offset="1" stop-color="#b9b2a7"/></linearGradient></defs><path class="wide" d="M35 10L597 -8C600 250 556 440 372 556C262 624 118 642 24 636Q-2 634 0 606Z" fill="url(#close-g)"/><path class="slim" d="M6 6L600 0L596 470C590 560 470 628 250 637C160 641 70 641 20 636Q0 634 0 622Z" fill="url(#close-g)"/></svg>
+        <div class="page">
+          <p class="to" hidden><span>To</span> <span data-contact></span></p>
+          <form id="letter-founder" role="tabpanel" aria-labelledby="tab-founder">
+            <p class="nojs">If you are a founder</p>
+            <label class="line"><span>We are building</span><textarea id="f-what" name="f-what" rows="1" placeholder="what you make" autocomplete="off"></textarea></label>
+            <label class="line"><span>for</span><textarea id="f-who" name="f-who" rows="1" placeholder="who it is for" autocomplete="off"></textarea></label>
+            <label class="line"><span>It is possible now because</span><textarea id="f-now" name="f-now" rows="1" placeholder="what changed" autocomplete="off"></textarea></label>
+            <label class="line"><span>Customers need it because</span><textarea id="f-need" name="f-need" rows="1" placeholder="what it is worth to them" autocomplete="off"></textarea></label>
+            <label class="line"><span>We keep the value because</span><textarea id="f-value" name="f-value" rows="1" placeholder="why it stays with you" autocomplete="off"></textarea></label>
+            <label class="line"><span>We would change course if</span><textarea id="f-wrong" name="f-wrong" rows="1" placeholder="evidence that would move you" autocomplete="off"></textarea></label>
+          </form>
+          <form id="letter-allocator" role="tabpanel" aria-labelledby="tab-allocator">
+            <p class="nojs">If you are an allocator or co-investor</p>
+            <label class="line"><span>We are</span><textarea id="a-who" name="a-who" rows="1" placeholder="who you are" autocomplete="off"></textarea></label>
+            <label class="line"><span>We back</span><textarea id="a-back" name="a-back" rows="1" placeholder="what you invest in" autocomplete="off"></textarea></label>
+            <label class="line"><span>The strongest part of your thesis is</span><textarea id="a-strong" name="a-strong" rows="1" placeholder="the clause you believe" autocomplete="off"></textarea></label>
+            <label class="line"><span>The weakest part is</span><textarea id="a-weak" name="a-weak" rows="1" placeholder="the clause you doubt" autocomplete="off"></textarea></label>
+            <label class="line"><span>We would like to discuss</span><textarea id="a-want" name="a-want" rows="1" placeholder="the full thesis" autocomplete="off"></textarea></label>
+          </form>
+          <div class="send"><button type="button" class="btn copy">Copy this letter</button><p class="said" role="status"></p></div>
+          <textarea class="plain" readonly hidden aria-label="Your letter as plain text"></textarea>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <footer class="wrap foot">
+    <img src="assets/lockup.svg" alt="Panda Ventures" width="1110" height="480" loading="lazy">
+    <nav aria-label="Footer"><a href="#layers">Thesis</a><a href="#shifts">Why now</a><a href="#economy">Agent economy</a><a href="#regions">Regions</a><a href="#discipline">What we ask</a><a href="#research">Risks</a></nav>
+    <p>This page sets out a working thesis, dated December 2026, which may change. It is for information only. It is not an offer to sell, or a solicitation to buy, an interest in any fund or security, and it is not investment, legal or tax advice. Statements about the future are intentions and expectations, not promises. Venture investment carries a risk of losing all the capital invested.</p>
+  </footer>
+</section>
+</main>
+<script src="vendor/gsap.min.js"></script>
+<script src="vendor/ScrollTrigger.min.js"></script>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>

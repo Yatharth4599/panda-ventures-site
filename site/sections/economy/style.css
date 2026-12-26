@@ -1,0 +1,121 @@
+#economy{padding-block:var(--seam-top) var(--seam-bottom);overflow-x:clip}
+#economy .top{display:grid;grid-template-columns:1.7fr 1fr;gap:24px clamp(32px,6vw,96px);align-items:end}
+#economy h2{max-width:16em}
+#economy h3{font-size:20px}
+
+/* the rule, written out. Each underlined part is a control */
+#economy .say{max-width:none;margin-top:clamp(32px,3.2vw,52px);font:460 clamp(26px,3.15vw,46px)/1.4 var(--display);line-height:max(44px,1.4em);letter-spacing:-.02em;text-wrap:pretty}
+#economy .say button,#economy .amt{position:relative;display:inline-block;white-space:nowrap}
+#economy .say button{margin:0;padding:0;border:0;background:none;letter-spacing:inherit;color:var(--ivory);cursor:default}
+#economy .say button[aria-pressed=false]{color:var(--ivory-3)}
+#economy .amt{color:var(--ivory)}
+#economy .amt input{position:absolute;inset:0 -6px;width:calc(100% + 12px);height:100%;min-height:44px;margin:0;opacity:0;touch-action:pan-y;pointer-events:none}
+#economy .amt output{display:inline-block;font-variant-numeric:tabular-nums}
+#economy .amt input:focus-visible+output{outline:2px solid currentColor;outline-offset:1px;border-radius:2px}
+#economy.on .say button{cursor:pointer}
+#economy.on .amt{cursor:ew-resize;touch-action:pan-y}
+#economy.on .amt input{pointer-events:auto;cursor:ew-resize}
+#economy.on .say button::after,#economy.on .amt::after{content:"";position:absolute;left:0;right:0;bottom:.08em;height:4px;background:currentColor;clip-path:polygon(0 50%,20% 15%,50% 0,80% 15%,100% 50%,80% 85%,50% 100%,20% 85%);transition:transform .15s ease}
+#economy.on .say button[aria-pressed=false]::after{transform:scaleY(.4)}
+@media(hover:hover) and (pointer:fine){#economy.on .say button:hover::after,#economy.on .amt:hover::after{transform:scaleY(1.8)}}
+
+#economy .bar{display:flex;align-items:center;justify-content:space-between;gap:24px;margin-top:12px;min-height:44px}
+html:not(.js) #economy .bar[hidden]{display:none}
+#economy .hint{font-size:16px;line-height:1.45;color:var(--ivory-2)}
+#economy .play{flex:none;min-width:112px;min-height:44px;padding:0 20px;border:1px solid var(--ivory-3);border-radius:999px;background:none;font-size:16px;cursor:pointer;transition:border-color .15s ease,background-color .15s ease,transform .12s ease}
+#economy .play:active{transform:scale(.97)}
+#economy .play[hidden]{display:none}
+@media(hover:hover) and (pointer:fine){#economy .play:hover{border-color:var(--ivory);background:rgba(230,223,213,.08)}}
+
+/* the bench. Wide: payments travel left to right */
+#economy .bench{--h:300px;--s:.25px;position:relative;margin-top:8px}
+#economy .v,#economy .cap{display:none}
+#economy .checks{display:grid;grid-template-columns:repeat(5,1fr);margin-left:18%}
+#economy .checks li{position:relative;padding:calc(var(--h) + 8px) 18px 0 0}
+#economy .checks h3{color:var(--ivory-3);transition:color .3s ease}
+#economy .checks .on h3{color:var(--ivory)}
+#economy .checks .q{margin-top:6px;font-size:16px;line-height:1.4;color:var(--ivory)}
+#economy .arc{position:absolute;fill:var(--ivory);opacity:.32;transition:opacity .3s ease}
+#economy .on .arc{opacity:.85}
+#economy .arc.h{left:0;top:12px;width:34px;height:276px}
+#economy .intro{position:absolute;left:0;top:calc(var(--h) + 8px);width:calc(18% - 24px);font-size:16px;line-height:1.4;color:var(--ivory-2)}
+#economy .lane{position:absolute;inset:0 0 auto;height:var(--h);clip-path:inset(0 -50vw);container-type:inline-size;pointer-events:none}
+#economy .lane::before{content:"";position:absolute;left:-50vw;right:-50vw;top:50%;height:1px;background:var(--rule)}
+#economy .defs{position:absolute}
+#economy .pay{position:absolute;top:50%;height:calc(var(--a)*var(--s));width:calc(90px + var(--a)*.6px);margin-top:calc(var(--a)*var(--s)/-2)}
+#economy .pay svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+#economy .lit{fill:var(--ivory);transition:opacity .3s ease}
+#economy .hol{fill:var(--ground);fill-opacity:.72;stroke:var(--ivory);stroke-width:1.5;vector-effect:non-scaling-stroke;opacity:0;transition:opacity .3s ease}
+#economy .hollow .lit{opacity:0}
+#economy .hollow .hol{opacity:1}
+#economy .tag{position:absolute;left:0;top:calc(100% + 10px);white-space:nowrap;font-size:16px;line-height:1.35}
+#economy .tag b,#economy .cap b,#economy .log b{font-weight:600}
+#economy .tag span{display:block;color:var(--ivory-2)}
+#economy .pay.hollow:not(.big) .tag{width:152px;white-space:normal}
+#economy .big .tag{left:64%;top:50%;width:136px;margin-top:-34px;white-space:normal;color:var(--ink);transition:color .3s ease}
+#economy .big .tag span{color:var(--ink-2);transition:color .3s ease}
+#economy .big.hollow .tag{color:var(--ivory)}
+#economy .big.hollow .tag span{color:var(--ivory-2)}
+#economy .s-rest{right:0}
+#economy .s-rest .tag,#economy .s-go .tag{left:38px}
+#economy.on .tag{left:0}
+#economy.on .big .tag{left:64%}
+#economy .s-go{left:calc(67.2% - 240px)}
+#economy .s-jam{left:calc(34.4% - 545px)}
+#economy.on .pay{left:0;right:auto}
+#economy .jaws{position:absolute;inset:0;-webkit-mask-image:linear-gradient(transparent,#000 56px calc(100% - 56px),transparent);mask-image:linear-gradient(transparent,#000 56px calc(100% - 56px),transparent)}
+#economy .jaw{position:absolute;left:34.4%;top:50%;width:96px;height:180px;margin-top:-180px;transform:translateY(-50px)}
+#economy .jaw.b{margin-top:0;transform:translateY(50px)}
+#economy .jaw svg{display:block;width:100%;height:100%}
+#economy .jaw.b svg.h{transform:scaleY(-1)}
+#economy .jaw.b svg.v{transform:scaleX(-1)}
+#economy .jaw .v{display:none}
+#economy .grip{fill:none;stroke:var(--ink);stroke-width:2;stroke-linecap:round}
+#economy.on .jaw{pointer-events:auto;cursor:ns-resize;touch-action:none}
+
+#economy .foot{display:grid;grid-template-columns:1fr 1fr;gap:36px clamp(32px,6vw,96px);margin-top:clamp(44px,4vw,60px);padding-top:28px;border-top:1px solid var(--rule)}
+#economy .foot p{margin-top:14px;color:var(--ivory-2)}
+
+@media(max-width:1099px){
+  #economy .top,#economy .foot{grid-template-columns:1fr}
+}
+/* narrow: payments fall through a horizontal gap, checks read down the right side */
+@media(max-width:1199px){
+  #economy .h{display:none}
+  #economy .v,#economy .jaw .v{display:block}
+  #economy .jaw .h{display:none}
+  #economy .jaws{left:-40px;-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 44px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 44px),transparent)}
+  #economy .cap{display:block}
+  #economy .bench{--lane:clamp(96px,34vw,230px);--room:88px;--s:.075cqw;display:grid;grid-template-columns:minmax(0,1fr);margin-top:28px}
+  #economy .checks,#economy .lane,#economy .cap{grid-area:2/1}
+  #economy .intro{position:static;width:auto;margin-bottom:28px}
+  #economy .checks{display:block;margin:0;padding-top:var(--room)}
+  #economy .checks li{min-height:104px;padding:0 0 22px calc(var(--lane) + 22px)}
+  #economy .checks li:last-child{padding-bottom:40px}
+  #economy .checks .q{margin-top:3px}
+  #economy .checks h3{line-height:1.1}
+  #economy .arc.v{left:0;top:4px;width:var(--lane);height:16px}
+  #economy .lane{position:relative;inset:auto;width:var(--lane);height:auto;clip-path:inset(-24px 0 0 -40px)}
+  #economy .lane::before{left:50%;right:auto;top:0;bottom:0;width:1px;height:auto}
+  #economy .pay{top:0;left:50%;width:calc(var(--a)*var(--s));height:calc(28px + var(--a)*.105cqw);margin:0 0 0 calc(var(--a)*var(--s)/-2)}
+  #economy.on .pay{left:50%}
+  #economy .tag{display:none}
+  #economy .s-rest{top:auto;bottom:0;right:auto}
+  #economy.on .pay{top:0;bottom:auto}
+  #economy .s-go{top:360px}
+  #economy .s-jam{top:calc(var(--room) + 108px - 28px*.873 - 82.5cqw)}
+  #economy .jaw,#economy .jaw.b{top:calc(var(--room) + 104px);left:calc(50% + 20px);width:120px;height:48px;margin:0 0 0 -120px;transform:translateX(-15cqw)}
+  #economy .jaw.b{margin-left:0;transform:translateX(15cqw)}
+  #economy.on .jaw{cursor:ew-resize;touch-action:pan-y}
+  #economy .cap{align-self:start;margin-left:calc(var(--lane) + 22px);font-size:16px;line-height:1.35}
+  #economy .cap span{display:block;color:var(--ivory-2)}
+}
+@media(min-width:600px) and (max-width:1199px){
+  #economy .bench{--room:150px}
+  #economy .checks p{max-width:34ch}
+}
+@media(max-width:599px){
+  #economy .say{font-size:clamp(24px,7.2vw,30px);line-height:46px}
+  #economy .bar{gap:16px}
+  #economy .play{min-width:96px;padding:0 14px}
+}

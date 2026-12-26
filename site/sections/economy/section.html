@@ -1,0 +1,72 @@
+<section id="economy" aria-labelledby="economy-h">
+<div class="wrap">
+  <div class="top">
+    <h2 id="economy-h">An agent that can pay needs a limit it cannot cross.</h2>
+    <p class="lede">What new financial and coordination infrastructure becomes necessary when software systems become meaningful economic actors?</p>
+  </div>
+
+  <p class="say" role="group" aria-label="The rule your agent follows"><span data-gap>Your agent may pay </span><button type="button" data-kind="named" aria-pressed="true">named suppliers</button><span data-gap> and </span><button type="button" data-kind="agents" aria-pressed="true">other agents</button><span data-gap>, but not </span><button type="button" data-kind="new" aria-pressed="false">new sellers</button><span data-gap>, up to </span><span class="amt"><input type="range" min="50" max="1000" step="50" value="400" aria-label="Most your agent may pay at once" aria-valuetext="$400"><output aria-hidden="true">$400</output></span> at a time.</p>
+  <div class="bar" hidden>
+    <p class="hint">Press a name to allow or block it. Drag the amount or the gap.</p>
+    <button type="button" class="play">Pause</button>
+  </div>
+
+  <div class="bench">
+    <p class="intro">Every payment here meets five checks. The warehouse, its agent and the amounts are made up.</p>
+    <ol class="checks">
+      <li data-stage="identity" class="on"><svg class="arc h" viewBox="0 0 34 300" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0Q34 150 0 300Q27 150 0 0Z"/></svg><svg class="arc v" viewBox="0 0 300 16" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0Q150 16 300 0Q150 11 0 0Z"/></svg>
+        <h3>Identity</h3>
+        <p class="q">Can both sides prove who they are?</p>
+      </li>
+      <li data-stage="permission" class="on">
+        <h3>Permission</h3>
+        <p class="q">Does your rule allow it?</p>
+      </li>
+      <li data-stage="payment" class="on"><svg class="arc h" viewBox="0 0 34 300" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0Q34 150 0 300Q27 150 0 0Z"/></svg><svg class="arc v" viewBox="0 0 300 16" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0Q150 16 300 0Q150 11 0 0Z"/></svg>
+        <h3>Payment</h3>
+        <p class="q">Can software send the money?</p>
+      </li>
+      <li data-stage="verification"><svg class="arc h" viewBox="0 0 34 300" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0Q34 150 0 300Q27 150 0 0Z"/></svg><svg class="arc v" viewBox="0 0 300 16" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0Q150 16 300 0Q150 11 0 0Z"/></svg>
+        <h3>Verification</h3>
+        <p class="q">Did you get what you paid for?</p>
+      </li>
+      <li data-stage="settlement"><svg class="arc h" viewBox="0 0 34 300" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0Q34 150 0 300Q27 150 0 0Z"/></svg><svg class="arc v" viewBox="0 0 300 16" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0Q150 16 300 0Q150 11 0 0Z"/></svg>
+        <h3>Settlement</h3>
+        <p class="q">Is it final for both sides?</p>
+      </li>
+    </ol>
+    <div class="lane" aria-hidden="true">
+      <svg class="defs" width="0" height="0"><defs>
+        <linearGradient id="eco-h" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#fff8ec"/><stop offset=".12" stop-color="#b9b2a7"/><stop offset=".5" stop-color="#4d483f"/><stop offset="1" stop-color="#080808"/></linearGradient>
+        <linearGradient id="eco-v" x1="1" y1="0" x2="0" y2="0"><stop offset="0" stop-color="#fff8ec"/><stop offset=".12" stop-color="#b9b2a7"/><stop offset=".5" stop-color="#4d483f"/><stop offset="1" stop-color="#080808"/></linearGradient>
+      </defs></svg>
+      <div class="pays">
+        <div class="pay s-rest" style="--a:180"><svg class="h" viewBox="0 0 100 100" preserveAspectRatio="none"><path class="lit" d="M0 50Q50-50 100 50Q50 150 0 50Z"/><path class="hol" d="M0 50Q50-50 100 50Q50 150 0 50Z"/></svg><svg class="v" viewBox="0 0 100 100" preserveAspectRatio="none"><path class="lit" d="M50 0Q150 50 50 100Q-50 50 50 0Z"/><path class="hol" d="M50 0Q150 50 50 100Q-50 50 50 0Z"/></svg><p class="tag"><b>Compute, $180</b><span>Settled</span></p></div>
+        <div class="pay s-jam hollow big" style="--a:900"><svg class="h" viewBox="0 0 100 100" preserveAspectRatio="none"><path class="lit" d="M0 50Q50-50 100 50Q50 150 0 50Z"/><path class="hol" d="M0 50Q50-50 100 50Q50 150 0 50Z"/></svg><svg class="v" viewBox="0 0 100 100" preserveAspectRatio="none"><path class="lit" d="M50 0Q150 50 50 100Q-50 50 50 0Z"/><path class="hol" d="M50 0Q150 50 50 100Q-50 50 50 0Z"/></svg><p class="tag"><b>Stock, $900</b><span>Refused. $500 over your limit.</span></p></div>
+        <div class="pay s-go" style="--a:240"><svg class="h" viewBox="0 0 100 100" preserveAspectRatio="none"><path class="lit" d="M0 50Q50-50 100 50Q50 150 0 50Z"/><path class="hol" d="M0 50Q50-50 100 50Q50 150 0 50Z"/></svg><svg class="v" viewBox="0 0 100 100" preserveAspectRatio="none"><path class="lit" d="M50 0Q150 50 50 100Q-50 50 50 0Z"/><path class="hol" d="M50 0Q150 50 50 100Q-50 50 50 0Z"/></svg><p class="tag"><b>Delivery slot, $240</b><span>Checking the booking</span></p></div>
+      </div>
+      <div class="jaws"><div class="jaw a"><svg class="h" viewBox="0 0 96 180"><path d="M54 0C48 60 22 100 2 162C-1 174 4 180 14 180L82 180C92 180 97 174 94 162C82 100 68 60 62 0Z" fill="url(#eco-h)"/><path class="grip" d="M31 160h34M31 167h34"/></svg><svg class="v" viewBox="0 0 160 52"><path d="M0 22C60 18 100 8 144 1C154-1 160 4 160 12L160 40C160 48 154 53 144 51C100 44 60 34 0 30Z" fill="url(#eco-v)"/><path class="grip" d="M142 17v18M149 17v18"/></svg></div><div class="jaw b"><svg class="h" viewBox="0 0 96 180"><path d="M54 0C48 60 22 100 2 162C-1 174 4 180 14 180L82 180C92 180 97 174 94 162C82 100 68 60 62 0Z" fill="url(#eco-h)"/><path class="grip" d="M31 160h34M31 167h34"/></svg><svg class="v" viewBox="0 0 160 52"><path d="M0 22C60 18 100 8 144 1C154-1 160 4 160 12L160 40C160 48 154 53 144 51C100 44 60 34 0 30Z" fill="url(#eco-v)"/><path class="grip" d="M142 17v18M149 17v18"/></svg></div></div>
+    </div>
+    <p class="cap" aria-hidden="true"><b>Stock, $900</b><span>Refused. $500 over your limit.</span></p>
+  </div>
+
+  <div class="foot">
+    <div class="log sr">
+      <h3>Latest verdicts</h3>
+      <ul aria-live="off">
+        <li><b>Stock, $900</b><span>Known. Not allowed. $500 over your limit. Nothing was paid.</span></li>
+        <li><b>Delivery slot, $240</b><span>Known. Allowed. Paid. Checking the slot was booked.</span></li>
+        <li><b>Compute, $180</b><span>Known. Allowed. Paid. Proved. Settled.</span></li>
+      </ul>
+    </div>
+    <div class="honest">
+      <h3>Not every payment needs a blockchain.</h3>
+      <p>We ask whether the product would be materially weaker without one. Where another architecture solves the problem better, we are open to it. Token speculation is not why we look here.</p>
+    </div>
+    <div class="areas">
+      <h3>What we intend to research here</h3>
+      <p>Agent identity and permissions, agentic payments, stablecoin infrastructure, verifiable execution, privacy infrastructure and machine-to-machine settlement.</p>
+    </div>
+  </div>
+</div>
+</section>

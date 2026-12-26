@@ -1,0 +1,56 @@
+import { createStage } from './stage.js';
+const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches, doc = document.documentElement;
+let stage = null;
+if (window.__gl) try { stage = createStage({ reduced }); doc.classList.add('gl'); } catch (e) { /* the still images stay */ }
+if (!stage) { doc.classList.remove('pinned'); doc.classList.add('no-gl'); }
+const { gsap, ScrollTrigger } = window; if (gsap && ScrollTrigger) gsap.registerPlugin(ScrollTrigger);
+
+// the canvas lives in whichever host is on screen
+if (stage) {
+  const hosts = { hero: ['rest', { snap: true, swayBy: 1 }], layers: ['apart', { swayBy: .5 }], close: ['rest', { snap: true, swayBy: .8 }] };
+  let at = '';
+  const pick = () => { // whichever host shows most of itself owns the canvas
+    let best = null, most = 1;
+    for (const el of document.querySelectorAll('[data-host]')) {
+      const id = el.closest('section').id, b = el.getBoundingClientRect(), v = Math.min(b.bottom, innerHeight) - Math.max(b.top, 0);
+      if (id === 'layers' && !doc.classList.contains('pinned')) continue;
+      if (v > most) { most = v; best = [id, el]; }
+    }
+    if (!best) { at = ''; return stage.stop(); }
+    if (best[0] === at) return; at = best[0];
+    stage.mount(best[1], ...hosts[at]);
+    if (at === 'layers') { // the scene sets its own pose; after a jump it starts there instead of flying in
+      dispatchEvent(new Event('scroll')); if (document.getElementById('layers').getBoundingClientRect().top < innerHeight * -.5) stage.snap();
+    }
+    if (at !== 'layers' && !best[1].dataset.drawn) { best[1].dataset.drawn = 1; stage.draw(); }
+  };
+  const io = new IntersectionObserver(pick, { threshold: [0, .15, .3, .5, .7, .9, 1] });
+  window.__stage = stage; window.__io = io;
+}
+const mods = ['layers', 'belief', 'shifts', 'economy', 'regions', 'discipline', 'research', 'close'];
+await Promise.all(mods.map(async id => { const el = document.getElementById(id); if (!el || !el.hasAttribute('data-js')) return;
+  try { (await import(`../sections/${id}/script.js`)).default(el, { gsap, ScrollTrigger, reduced, stage }); } catch (e) { console.error(id, e); } }));
+if (stage) document.querySelectorAll('[data-host]').forEach(h => window.__io.observe(h));
+
+// a direct link lands on its section even if something above changed height while loading
+{ const to = location.hash.length > 1 && document.getElementById(location.hash.slice(1)); if (to && performance.getEntriesByType('navigation')[0]?.type !== 'reload') to.scrollIntoView(); }
+
+// turning a phone: switch the pinned scene on or off, and keep the reader's place inside it
+{ const layers = document.getElementById('layers'); let place = 0, width = innerWidth;
+  const note = () => { if (innerWidth !== width) return; const b = layers.getBoundingClientRect(), span = b.height - innerHeight; place = b.top <= 0 && b.bottom >= innerHeight && span > 0 ? -b.top / span : -1; };
+  addEventListener('scroll', note, { passive: true });
+  addEventListener('resize', () => { const turned = innerWidth !== width, want = !!stage && !reduced && innerHeight >= 560, was = doc.classList.contains('pinned');
+    if (turned || !matchMedia('(pointer:coarse)').matches) doc.classList.toggle('pinned', want); // a phone's address bar must not flip it
+    if (place >= 0 && (turned || was !== doc.classList.contains('pinned'))) { const y = layers.getBoundingClientRect().top + scrollY; scrollTo(0, y + (layers.offsetHeight - innerHeight) * place); }
+    width = innerWidth; dispatchEvent(new Event('scroll')); }); }
+
+// nav: solid over content, dark ink over the paper section
+const nav = document.querySelector('.nav'), btn = nav.querySelector('.menu'), paper = document.querySelector('#discipline .sheet') || document.querySelector('.paper');
+const tone = () => { nav.classList.toggle('scrolled', scrollY > 40); if (paper) { const b = paper.getBoundingClientRect(); nav.classList.toggle('on-paper', b.top < 40 && b.bottom > 40); } };
+addEventListener('scroll', tone, { passive: true }); addEventListener('resize', tone); tone();
+const open = v => { nav.classList.toggle('open', v); btn.setAttribute('aria-expanded', v); btn.textContent = v ? 'Close' : 'Menu'; };
+btn.addEventListener('click', () => open(btn.getAttribute('aria-expanded') !== 'true'));
+nav.addEventListener('click', e => { if (e.target.closest('a')) open(false); });
+document.addEventListener('pointerdown', e => { if (nav.classList.contains('open') && !nav.contains(e.target)) open(false); });
+nav.addEventListener('focusout', e => { if (nav.classList.contains('open') && e.relatedTarget && !nav.contains(e.relatedTarget)) open(false); });
+addEventListener('keydown', e => { if (e.key === 'Escape' && nav.classList.contains('open')) { open(false); btn.focus(); } });

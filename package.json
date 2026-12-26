@@ -1,0 +1,19 @@
+{
+  "name": "panda-ventures",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Landing page for Panda Ventures: a 3D mark that comes apart into the three layers of the thesis.",
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "start": "node tools/serve.mjs",
+    "build": "node tools/build.mjs",
+    "test": "node --test site/sections/economy/logic.test.mjs",
+    "check": "node tools/regress.mjs out",
+    "render": "node tools/stills.mjs && node tools/layerstills.mjs && python3 tools/webp.py",
+    "render:boards": "node tools/boards.mjs out"
+  },
+  "devDependencies": {
+    "@fontsource-variable/montserrat": "^6.0.0",
+    "playwright": "^1.63.0"
+  }
+}

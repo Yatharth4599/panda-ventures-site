@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Research A: the beam and what misses it</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@400..700&family=Red+Hat+Text:wght@400..600&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#e6dfd5}a:hover{color:#fff8ec}
+</style>
+</helmet>
+<div style="width: 1280px; height: 800px; box-sizing: border-box; background: #080808; color: #e6dfd5; font-family: 'Red Hat Text', sans-serif; position: relative; overflow: hidden">
+<svg width="1280" height="800" viewBox="0 0 1280 800" aria-hidden="true" style="position: absolute; left: 0; top: 0; display: block">
+<defs><linearGradient id="bm" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="960" y2="0"><stop offset="0" stop-color="#e6dfd5" stop-opacity=".05"/><stop offset=".45" stop-color="#e6dfd5" stop-opacity=".22"/><stop offset=".8" stop-color="#e6dfd5" stop-opacity=".62"/><stop offset="1" stop-color="#fff8ec"/></linearGradient>
+<linearGradient id="st" gradientUnits="userSpaceOnUse" x1="0" y1="400" x2="0" y2="560"><stop offset="0" stop-color="#e6dfd5" stop-opacity=".75"/><stop offset="1" stop-color="#e6dfd5" stop-opacity=".22"/></linearGradient>
+<linearGradient id="ln" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#e6dfd5" stop-opacity=".5"/><stop offset=".5" stop-color="#e6dfd5" stop-opacity=".04"/><stop offset="1" stop-color="#e6dfd5" stop-opacity=".22"/></linearGradient></defs>
+<polygon points="0,282 112,282 262,300 412,319 562,338 712,356 862,372 960,379 960,393 862,400 712,416 562,434 412,453 262,472 112,490 0,490" fill="url(#bm)"/>
+<polyline points="0,282 112,282 262,300 412,319 562,338 712,356 862,372 960,379" fill="none" stroke="#e6dfd5" stroke-opacity=".3"/>
+<polyline points="0,308 112,308 262,322 412,336 562,350 712,364 862,376 960,381" fill="none" stroke="#e6dfd5" stroke-opacity=".3"/>
+<polyline points="0,334 112,334 262,343 412,352 562,362 712,371 862,379 960,382" fill="none" stroke="#e6dfd5" stroke-opacity=".3"/>
+<polyline points="0,360 112,360 262,364 412,369 562,374 712,378 862,382 960,384" fill="none" stroke="#e6dfd5" stroke-opacity=".3"/>
+<polyline points="0,386 112,386 262,386 412,386 562,386 712,386 862,386 960,386" fill="none" stroke="#e6dfd5" stroke-opacity=".3"/>
+<polyline points="0,412 112,412 262,408 412,403 562,398 712,394 862,390 960,388" fill="none" stroke="#e6dfd5" stroke-opacity=".3"/>
+<polyline points="0,438 112,438 262,429 412,420 562,410 712,401 862,393 960,390" fill="none" stroke="#e6dfd5" stroke-opacity=".3"/>
+<polyline points="0,464 112,464 262,450 412,436 562,422 712,408 862,396 960,391" fill="none" stroke="#e6dfd5" stroke-opacity=".3"/>
+<polyline points="0,490 112,490 262,472 412,453 562,434 712,416 862,400 960,393" fill="none" stroke="#e6dfd5" stroke-opacity=".3"/>
+<path d="M112 490C95 516 80.5 550 80.5 566L80.5 706" fill="none" stroke="url(#st)" stroke-width="1.5"/>
+<path d="M262 472C239 498 220.5 532 220.5 566L220.5 706" fill="none" stroke="url(#st)" stroke-width="1.5"/>
+<path d="M262 472C316 498 360.5 532 360.5 566L360.5 706" fill="none" stroke="url(#st)" stroke-width="1.5"/>
+<path d="M412 453C461 479 500.5 513 500.5 566L500.5 706" fill="none" stroke="url(#st)" stroke-width="1.5"/>
+<path d="M562 434C605 460 640.5 494 640.5 566L640.5 706" fill="none" stroke="url(#st)" stroke-width="1.5"/>
+<path d="M562 434C682 460 780.5 494 780.5 566L780.5 706" fill="none" stroke="url(#st)" stroke-width="1.5"/>
+<path d="M712 416C827 442 920.5 476 920.5 566L920.5 706" fill="none" stroke="url(#st)" stroke-width="1.5"/>
+<path d="M712 416C904 442 1060.5 476 1060.5 566L1060.5 706" fill="none" stroke="url(#st)" stroke-width="1.5"/>
+<path d="M112 265Q163 386 112 507Q61 386 112 265Z" fill="url(#ln)" stroke="#e6dfd5" stroke-opacity=".85" stroke-width="1.2"/>
+<path d="M262 283Q307 386 262 489Q217 386 262 283Z" fill="url(#ln)" stroke="#e6dfd5" stroke-opacity=".85" stroke-width="1.2"/>
+<path d="M412 302Q451 386 412 470Q373 386 412 302Z" fill="url(#ln)" stroke="#e6dfd5" stroke-opacity=".85" stroke-width="1.2"/>
+<path d="M562 321Q594 386 562 451Q530 386 562 321Z" fill="url(#ln)" stroke="#e6dfd5" stroke-opacity=".85" stroke-width="1.2"/>
+<path d="M712 339Q738 386 712 433Q686 386 712 339Z" fill="url(#ln)" stroke="#e6dfd5" stroke-opacity=".85" stroke-width="1.2"/>
+<path d="M862 355Q883 386 862 417Q841 386 862 355Z" fill="url(#ln)" stroke="#e6dfd5" stroke-opacity=".85" stroke-width="1.2"/>
+<path d="M930 377C1010 375 1120 377 1268 385C1120 394 1010 396 930 395Z" fill="#fff8ec"/>
+</svg>
+<h2 style="position: absolute; left: 80px; top: 44px; width: 700px; margin: 0; font-family: 'Red Hat Display', sans-serif; font-weight: 460; font-size: 50px; line-height: 1.05; letter-spacing: -0.022em; text-wrap: balance; ">Six ways to see it early.<br>Eight ways we could be wrong.</h2>
+<p style="position: absolute; left: 800px; top: 50px; width: 400px; margin: 0; font-size: 16px; line-height: 1.5; color: #b9b2a7; ">We aim to move before consensus, on technology with an economic purpose. Evidence earns conviction. We think long term, and look for upside meaningfully greater than the capital at risk.</p>
+<div style="position: absolute; left: 80px; top: 182px; width: 132px; margin: 0; font-size: 14px; line-height: 1.35; color: #b9b2a7; "><h3 style="font-family: 'Red Hat Display', sans-serif; margin: 0 0 3px; font-weight: 560; font-size: 18px; color: #e6dfd5">Technology</h3>What can it do, and where does it stop?</div>
+<div style="position: absolute; left: 230px; top: 182px; width: 132px; margin: 0; font-size: 14px; line-height: 1.35; color: #b9b2a7; "><h3 style="font-family: 'Red Hat Display', sans-serif; margin: 0 0 3px; font-weight: 560; font-size: 18px; color: #e6dfd5">Market</h3>Whose work does it change?</div>
+<div style="position: absolute; left: 380px; top: 182px; width: 132px; margin: 0; font-size: 14px; line-height: 1.35; color: #b9b2a7; "><h3 style="font-family: 'Red Hat Display', sans-serif; margin: 0 0 3px; font-weight: 560; font-size: 18px; color: #e6dfd5">Competitive</h3>Who else can do this, or copy it?</div>
+<div style="position: absolute; left: 530px; top: 182px; width: 132px; margin: 0; font-size: 14px; line-height: 1.35; color: #b9b2a7; "><h3 style="font-family: 'Red Hat Display', sans-serif; margin: 0 0 3px; font-weight: 560; font-size: 18px; color: #e6dfd5">Economic</h3>Who has pricing power, at what cost?</div>
+<div style="position: absolute; left: 680px; top: 182px; width: 132px; margin: 0; font-size: 14px; line-height: 1.35; color: #b9b2a7; "><h3 style="font-family: 'Red Hat Display', sans-serif; margin: 0 0 3px; font-weight: 560; font-size: 18px; color: #e6dfd5">Geographic</h3>Where are the talent and the factories?</div>
+<div style="position: absolute; left: 830px; top: 182px; width: 132px; margin: 0; font-size: 14px; line-height: 1.35; color: #b9b2a7; "><h3 style="font-family: 'Red Hat Display', sans-serif; margin: 0 0 3px; font-weight: 560; font-size: 18px; color: #e6dfd5">Founder</h3>Who sees it clearly and can build it?</div>
+<div style="position: absolute; left: 1010px; top: 338px; width: 200px; margin: 0; font-family: 'Red Hat Display', sans-serif; font-weight: 520; font-size: 21px; ">An investable view</div>
+<p style="position: absolute; left: 1010px; top: 406px; width: 220px; margin: 0; font-size: 15px; line-height: 1.4; color: #b9b2a7; ">What survives all six. The light that misses is listed below.</p>
+<div style="position: absolute; left: 92px; top: 580px; width: 122px; margin: 0; font-size: 14px; line-height: 1.42; color: #b9b2a7; "><h3 style="font-family: 'Red Hat Display', sans-serif; margin: 0 0 5px; font-weight: 560; font-size: 15px; line-height: 1.25; color: #e6dfd5">Technology</h3>AI may improve more slowly than we expect, or in ways nobody pays for.</div>
+<div style="position: absolute; left: 232px; top: 580px; width: 122px; margin: 0; font-size: 14px; line-height: 1.42; color: #b9b2a7; "><h3 style="font-family: 'Red Hat Display', sans-serif; margin: 0 0 5px; font-weight: 560; font-size: 15px; line-height: 1.25; color: #e6dfd5">Adoption</h3>Cost, trust and complexity may slow businesses down.</div>
+<div style="position: absolute; left: 372px; top: 580px; width: 122px; margin: 0; font-size: 14px; line-height: 1.42; color: #b9b2a7; "><h3 style="font-family: 'Red Hat Display', sans-serif; margin: 0 0 5px; font-weight: 560; font-size: 15px; line-height: 1.25; color: #e6dfd5">Market structure</h3>New markets may never find enough liquidity or distribution.</div>
+<div style="position: absolute; left: 512px; top: 580px; width: 122px; margin: 0; font-size: 14px; line-height: 1.42; color: #b9b2a7; "><h3 style="font-family: 'Red Hat Display', sans-serif; margin: 0 0 5px; font-weight: 560; font-size: 15px; line-height: 1.25; color: #e6dfd5">Commoditisation</h3>Open models may erase an advantage and its pricing power.</div>
+<div style="position: absolute; left: 652px; top: 580px; width: 122px; margin: 0; font-size: 14px; line-height: 1.42; color: #b9b2a7; "><h3 style="font-family: 'Red Hat Display', sans-serif; margin: 0 0 5px; font-weight: 560; font-size: 15px; line-height: 1.25; color: #e6dfd5">Capital intensity</h3>Robots and hardware may need far more money and time than software.</div>
+<div style="position: absolute; left: 792px; top: 580px; width: 122px; margin: 0; font-size: 14px; line-height: 1.42; color: #b9b2a7; "><h3 style="font-family: 'Red Hat Display', sans-serif; margin: 0 0 5px; font-weight: 560; font-size: 15px; line-height: 1.25; color: #e6dfd5">Valuation</h3>Excitement may set a price that leaves too little room for return.</div>
+<div style="position: absolute; left: 932px; top: 580px; width: 122px; margin: 0; font-size: 14px; line-height: 1.42; color: #b9b2a7; "><h3 style="font-family: 'Red Hat Display', sans-serif; margin: 0 0 5px; font-weight: 560; font-size: 15px; line-height: 1.25; color: #e6dfd5">Regulation</h3>Rules for AI, digital assets and automated finance may change.</div>
+<div style="position: absolute; left: 1072px; top: 580px; width: 122px; margin: 0; font-size: 14px; line-height: 1.42; color: #b9b2a7; "><h3 style="font-family: 'Red Hat Display', sans-serif; margin: 0 0 5px; font-weight: 560; font-size: 15px; line-height: 1.25; color: #e6dfd5">Geopolitics</h3>Borders may restrict technology, data, supply chains and capital.</div>
+<p style="position: absolute; left: 80px; top: 744px; width: 1120px; margin: 0; font-size: 15px; color: #8f897f; ">We believe these risks make research and valuation discipline more important, not less.</p>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":800}}'>
+class Component extends DCLogic { renderVals() { return {}; } }
+</script>
+</body>
+</html>

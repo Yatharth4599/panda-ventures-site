@@ -1,0 +1,8 @@
+<!doctype html><body style="margin:0;background:#080808"><canvas id=c></canvas><script type=module>
+import * as THREE from '../site/vendor/three.module.min.js'; import {createMark,CAM_D} from '../site/js/mark.js';
+const q=new URLSearchParams(location.search),W=innerWidth,H=innerHeight;const r=new THREE.WebGLRenderer({canvas:c,antialias:true,preserveDrawingBuffer:true});r.setSize(W,H);r.setClearColor(0x080808,1);r.outputColorSpace=THREE.LinearSRGBColorSpace;
+const halfH=5; // 1500 crop px = 10 units
+const cam=new THREE.PerspectiveCamera(2*Math.atan(halfH/CAM_D)*180/Math.PI,W/H,.1,100);cam.position.set(0,.03333,CAM_D);
+const s=new THREE.Scene(),m=createMark();s.add(m.root);m.root.rotation.set(+q.get('rx')||0,+q.get('ry')||0,0);const rot=Math.abs(m.root.rotation.x)+Math.abs(m.root.rotation.y);m.set('uRim',Math.min(1,rot*1.2));
+if(q.get('draw'))m.draw(+q.get('draw'));const e=+q.get('ex')||0;m.parts.intelligence.position.y=e;m.parts.coordination.position.y=-e;
+m.root.scale.setScalar(+q.get('z')||1);r.render(s,cam);document.title='ok'</script>
