@@ -1,26 +1,21 @@
-#belief{--cols:1fr 1.42fr 1.37fr;--side:max(var(--gutter),calc((100% - var(--max))/2));min-height:100vh;min-height:100svh;display:flex;flex-direction:column;justify-content:center;padding-block:var(--gap-section);overflow-x:clip}
+#belief{--cols:4.4em 1fr;--side:max(var(--gutter),calc((100% - var(--max))/2));min-height:100vh;min-height:100svh;display:flex;flex-direction:column;justify-content:center;padding-block:var(--gap-section);overflow-x:clip}
 #belief .waves{display:grid;gap:clamp(12px,1.5vw,22px);font:460 clamp(24px,3vw,44px)/1.2 var(--display);letter-spacing:-.015em;color:var(--ivory-3)}
 #belief .waves li{display:grid;grid-template-columns:var(--cols)}
 #belief .who{color:var(--ivory-2)}
 /* one shape: the line between what people did with tools and what software does */
-#belief .blade{display:block;width:100%;height:clamp(30px,4.9vw,84px);margin-block:clamp(28px,2.6vw,44px) clamp(20px,2.2vw,36px);transform-origin:0 50%}
+#belief .blade{display:block;width:100%;height:clamp(30px,4.9vw,84px);margin-block:clamp(44px,5vw,88px) clamp(28px,3vw,52px);transform-origin:0 50%}
 #belief h2{position:relative;font-size:min(15.2vw,230px);line-height:1;letter-spacing:-.04em;color:#fff8ec;text-wrap:nowrap}
 #belief .say{display:block;padding:.04em var(--side) .06em;text-indent:-.045em;-webkit-text-stroke:.8px currentColor} /* the hairline stroke closes the seam where f meets t */
 #belief .mask{position:absolute;inset:0;overflow:hidden}
 #belief .mask .say{width:100%}
 #belief .unlit{color:#24221f}
-#belief .close{display:grid;grid-template-columns:var(--cols);margin-top:clamp(28px,3.4vw,56px);font-size:clamp(18px,1.6vw,22px);line-height:1.45}
-#belief .close p{max-width:25em;grid-column:1/3;padding-right:2em}
-#belief .close .quiet{grid-column:3;padding:0;color:var(--ivory-2)}
+#belief .close{margin-top:clamp(40px,5vw,84px);font-size:clamp(19px,1.7vw,24px);line-height:1.4;color:var(--ivory-2)}
 
 /* phone: "People" hangs alone down the left edge, and "Software" then takes that same seat */
 @media(max-width:640px){
   #belief .waves{gap:20px;font-size:clamp(21px,6.7vw,30px);line-height:1.22}
   #belief .waves li{grid-template-columns:3.55em 1fr}
-  #belief .waves span:last-child{grid-column:2}
   #belief .blade{height:26px;margin-block:36px 22px}
   #belief h2{font-size:22vw;line-height:.94;text-wrap:wrap}
   #belief .say{padding-right:0}
-  #belief .close{grid-template-columns:1fr;gap:18px;margin-top:32px}
-  #belief .close p,#belief .close .quiet{grid-column:1;padding:0}
 }

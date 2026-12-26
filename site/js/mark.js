@@ -17,6 +17,9 @@ const DEPTH = {
 // draw order for the intro: the light runs tip -> blade -> curl -> canopy -> stem -> sheet
 const DRAW = { blade: [0, .34, 0], curl: [.26, .42, 1], canopy: [.34, .8, 1], sheet: [.74, 1, 0] };
 
+// where a 4:3 flag sits on each surface (centre x, y, width, height), so its emblem lands on the widest part
+const FLAG_AT = { canopy: [3.0, 2.2, 6.8, 5.1], sheet: [-1.5, -2.25, 5.9, 4.42] };
+
 const bytes = s => Uint8Array.from(atob(s), c => c.charCodeAt(0));
 
 export function point(name, t, u, out = new THREE.Vector3()) {
@@ -29,15 +32,25 @@ export function point(name, t, u, out = new THREE.Vector3()) {
 }
 
 const VERT = `
-varying vec2 vUv; varying vec3 vN; varying vec3 vV;
-void main(){ vUv=uv; vec4 mv=modelViewMatrix*vec4(position,1.); vN=normalMatrix*normal; vV=-mv.xyz; gl_Position=projectionMatrix*mv; }`;
+varying vec2 vUv; varying vec3 vN; varying vec3 vV; varying vec2 vP;
+void main(){ vUv=uv; vP=position.xy; vec4 mv=modelViewMatrix*vec4(position,1.); vN=normalMatrix*normal; vV=-mv.xyz; gl_Position=projectionMatrix*mv; }`;
 const FRAG = `
 precision highp float;
-uniform sampler2D map; uniform float uDraw,uDir,uGain,uTime,uFlow,uRim,uFresh; uniform vec3 uIvory; varying vec2 vUv; varying vec3 vN; varying vec3 vV;
+uniform sampler2D map; uniform float uDraw,uDir,uGain,uTime,uFlow,uRim,uFresh; uniform vec3 uIvory; uniform sampler2D fA,fB; uniform vec4 uRect; uniform float uFlag,uReveal,uSilk,uA,uB; varying vec2 vP; varying vec2 vUv; varying vec3 vN; varying vec3 vV;
 void main(){
   float t=vUv.x,u=vUv.y;
   vec3 c=texture2D(map,vec2(u,t)).rgb;
   float f=1.-abs(dot(normalize(vN),normalize(vV)));
+  // a flag laid over the surface like silk: it takes the mark's own light, and a new one follows the ribbon in
+  if(uFlag>.002&&uA+uB>.01){
+    vec2 q=clamp((vP-uRect.xy)/uRect.zw+.5,.004,.996); float o=uDir>.5?1.-t:t;
+    float r=1.-smoothstep(uReveal-.10,uReveal,o); vec3 fl=mix(texture2D(fA,q).rgb,texture2D(fB,q).rgb,r);
+    float L=dot(c,vec3(.34,.33,.33)); float fold=.5+.5*sin(vP.x*2.1-vP.y*3.3+uSilk+1.4*sin(vP.y*1.1+uSilk*.6));
+    fl.g-=.15*min(fl.r,fl.g)*(1.-fl.b); // yellow leans to gold in low light
+    float g=dot(fl,vec3(.3,.59,.11)); fl=mix(vec3(g),fl,.62)*vec3(1.,.955,.88); // dyed silk, not print
+    vec3 k=fl*(.10+.98*pow(L,.66))*(.70+.38*fold);
+    c=mix(c,k+c*.14,uFlag*mix(uA,uB,r)); c+=uIvory*uFlag*.55*exp(-pow((o-uReveal)/.018,2.))*step(.01,uReveal)*step(uReveal,1.02);
+  }
   // turned away from front-on the film catches light along its edges
   float e=min(u,1.-u); float w=fwidth(u)*1.4+1e-5;
   c+=uIvory*uRim*(pow(f,2.5)*.2+exp(-e/.010)*.34);
@@ -64,7 +77,7 @@ function ribbon(name) {
   const mat = new THREE.ShaderMaterial({
     vertexShader: VERT, fragmentShader: FRAG, transparent: true, depthWrite: false, depthTest: false,
     side: THREE.DoubleSide, blending: THREE.AdditiveBlending,
-    uniforms: { map: { value: map }, uDraw: { value: 1.1 }, uDir: { value: DRAW[name][2] }, uGain: { value: 1 }, uTime: { value: 0 }, uFlow: { value: 0 }, uRim: { value: 0 }, uFresh: { value: 0 }, uIvory: { value: new THREE.Color().setRGB(.93, .9, .85) } },
+    uniforms: { map: { value: map }, uDraw: { value: 1.1 }, uDir: { value: DRAW[name][2] }, uGain: { value: 1 }, uTime: { value: 0 }, uFlow: { value: 0 }, uRim: { value: 0 }, fA: { value: null }, fB: { value: null }, uRect: { value: new THREE.Vector4(...(FLAG_AT[name] || [0, 0, 1, 1])) }, uFlag: { value: 0 }, uA: { value: 0 }, uB: { value: 0 }, uReveal: { value: 1.2 }, uSilk: { value: 0 }, uFresh: { value: 0 }, uIvory: { value: new THREE.Color().setRGB(.93, .9, .85) } },
   });
   if (name === 'blade' || name === 'curl') { mat.blending = THREE.CustomBlending; mat.blendEquation = THREE.MaxEquation; mat.blendSrc = mat.blendDst = THREE.OneFactor; }
   return new THREE.Mesh(g, mat);

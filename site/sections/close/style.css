@@ -1,12 +1,24 @@
-/* beat 1: the mark comes back together */
-/* --m is the height kept clear for the mark, so the statement can never run over it */
-#close .re-form{--top:88px;--m:max(300px,100svh - 88px - 32px - clamp(300px,17vw + 100px,400px));position:relative;isolation:isolate;overflow:clip;min-height:100svh;padding-top:calc(var(--top) + var(--m) + 32px);display:flex;align-items:flex-end}
-#close .mark-slot{position:absolute;z-index:-1;left:50%;top:var(--top);width:min(92vw,1000px);height:var(--m);transform:translateX(-50%)}
-#close .statement{padding-bottom:clamp(36px,6svh,72px)}
-#close h2{font-size:min(4.25vw,66px);line-height:1.08}
-#close h2 span{display:block}
-#close .ways{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:20px 48px;margin-top:28px}
-#close .cta{display:flex;flex-wrap:wrap;gap:12px}
+/* beat 1: the mark comes back together around the statement */
+#close .pin{position:relative;isolation:isolate;overflow:clip;padding:96px 0 clamp(56px,8svh,96px)}
+#close .mark-slot{position:relative;z-index:-1;width:min(92vw,900px);height:min(70svh,84vw);margin:0 auto 40px}
+#close h2{font-size:clamp(30px,3.4vw,54px);line-height:1.04;letter-spacing:-.028em}
+#close h2 span{display:block}#close h2 span+span{margin-top:.42em}
+#close .ways{margin-top:40px}#close .ways p{font-size:clamp(18px,1.5vw,21px);color:var(--ivory)}
+#close .cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:20px}
+/* --u is one unit of the mark on screen; the script frames the mark with the same numbers, so the lines always sit in its opening */
+.pinned #close .re-form{height:240svh;--u:12.4svh;--mid:39svh}
+.pinned #close .pin{position:sticky;top:0;height:100svh;padding:0}
+.pinned #close .mark-slot{position:absolute;margin:0;left:50%;top:12svh;width:min(80vw,1000px);height:70svh;transform:translateX(-50%)}
+.pinned #close .statement{position:absolute;inset:0;padding:0}
+.pinned #close h2{position:absolute;left:calc(50% - 1.2*var(--u));top:var(--mid);transform:translateY(-50%);width:max-content;font-size:calc(.325*var(--u))}
+.pinned #close h2 span{max-width:10.4em;text-wrap:wrap}
+.pinned #close h2 span,.pinned #close .ways{opacity:0}
+.pinned #close .ways{position:absolute;left:0;right:0;bottom:clamp(28px,6svh,64px);margin:0;text-align:center}
+.pinned #close .ways p{max-width:none}
+.pinned #close .cta{justify-content:center;margin-top:18px}
+.pinned #close .cta .ghost{background:rgba(8,8,8,.72)}
+
+@media(max-width:760px),(max-aspect-ratio:1){.pinned #close .re-form{--u:min(19.8vw,12svh);--mid:35.5svh}.pinned #close h2{left:calc(50% - 1.4*var(--u))}}
 
 /* beat 2: the lower sheet of the P is the letter */
 #close .letter{padding-block:clamp(40px,3.2vw,48px) clamp(80px,8vw,120px);scroll-margin-top:0;display:grid;gap:48px}
@@ -66,11 +78,7 @@
 
 @media(max-width:380px){.js #close .tabs{gap:0 18px}#close .tabs button{font-size:16px}}
 @media(max-width:760px){
-  #close .re-form{--top:72px;--m:clamp(230px,84vw,100svh - 470px)}
-  #close h2{text-wrap:pretty}
-  #close h2{font-size:clamp(27px,8vw,46px)}
-  #close h2 span+span{margin-top:.3em}
-  #close .cta{width:100%}#close .cta .btn{flex:1 1 auto}
+  .pinned #close .ways{padding-inline:var(--gutter)}
 }
 .js #close:not(.on) #letter-allocator{display:none}
 #close .nojs{font:600 17px/1.4 var(--text)}

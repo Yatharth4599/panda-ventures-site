@@ -4,12 +4,13 @@ import * as THREE from '../vendor/three.module.min.js';
 import { createMark, point, CAM_D } from './mark.js';
 
 THREE.ColorManagement.enabled = false;
-const REST = { rx: 0, ry: 0, ex: 0, z: 1, cx: 0, cy: 0, gi: 1, ge: 1, gc: 1, think: 0, act: 0, settle: 0 };
+const REST = { rx: 0, ry: 0, ex: 0, z: 1, cx: 0, cy: 0, gi: 1, ge: 1, gc: 1, think: 0, act: 0, settle: 0, flag: 0 };
 export const POSES = {
   rest: REST,
   apart: { ...REST, rx: .3, ry: -.46, ex: 1.55, z: .74 },
   intelligence: { ...REST, rx: .16, ry: -.34, ex: 1.55, z: .98, cx: 1.5, cy: 3.4, ge: .16, gc: .12, think: 1 },
   execution: { ...REST, rx: .12, ry: -.3, ex: 1.55, z: 1.02, cx: 0, cy: 0, gi: .1, gc: .12, act: 1 },
+  map: { ...REST, rx: .1, ry: -.24, flag: 1 },
   coordination: { ...REST, rx: .08, ry: .42, ex: 1.55, z: 1.38, cx: -1.1, cy: -4.1, gi: .1, ge: .2, settle: 1 },
 };
 const mix = (a, b, k) => { const o = {}; for (const i in a) o[i] = a[i] + (b[i] - a[i]) * k; return o; };
@@ -47,6 +48,14 @@ export function createStage({ reduced = false } = {}) {
     float h=c*1.35-.1; float d=h-q; a=.09+.95*exp(-pow(d/.03,2.))+.32*step(0.,d)*exp(-d*7.);`);
   C.add(deals);
 
+  // flags: [on the canopy, on the sheet]. The new pair runs in along the ribbon over the old one.
+  const cloth = [mark.parts.intelligence.meshes[0], mark.parts.coordination.meshes[0]], cache = new Map(); let reveal = 1.2, shown = '';
+  const texture = code => { if (!cache.has(code)) cache.set(code, new Promise(ok => { const im = new Image(); im.onload = () => { const c = document.createElement('canvas'); c.width = 768; c.height = 576; c.getContext('2d').drawImage(im, 0, 0, 768, 576); if (code === 'sg') c.getContext('2d').drawImage(im, 66, 0, 768, 576); // clear of the edge
+    const t = new THREE.CanvasTexture(c); t.minFilter = THREE.LinearFilter; t.generateMipmaps = false; ok(t); }; im.onerror = () => ok(null); im.src = `assets/flags/${code}.svg`; })); return cache.get(code); };
+  // either side may be '' (that surface stays bare)
+  async function flag(a, b) { const id = a + '|' + b; if (id === shown) return; const first = !shown; shown = id; const t = await Promise.all([a && texture(a), b && texture(b)]); if (shown !== id) return;
+    cloth.forEach((m, i) => { const u = m.material.uniforms; u.fA.value = u.fB.value || t[i]; u.uA.value = first ? 0 : u.uB.value; u.fB.value = t[i] || u.fA.value; u.uB.value = t[i] ? 1 : 0; }); reveal = 0; kick(); }
+
   let host = null, slot = null, W = 0, H = 0, fit = null, pose = { ...REST }, goal = { ...REST }, drawP = reduced ? 1 : 0, drawing = false, t0 = 0, last = 0, raf = 0, live = false, px = 0, py = 0, sx = 0, sy = 0, sway = 1, snapNext = false;
   const labels = new Map();
 
@@ -73,6 +82,7 @@ export function createStage({ reduced = false } = {}) {
     else if (drawP >= 1) mark.draw(1);
     mark.gain('intelligence', pose.gi); mark.gain('execution', pose.ge * (drawing ? 1 : 1)); mark.gain('coordination', pose.gc);
     if (drawing) mark.draw(1 - (1 - drawP) ** 2.2);
+    reveal = Math.min(1.2, reveal + dt / .95); for (const m of cloth) { const u = m.material.uniforms; u.uFlag.value = u.fA.value && u.fB.value ? pose.flag : 0; u.uReveal.value = reveal; u.uSilk.value = T * .5; }
     const flow = drawing || reduced ? 0 : .28 + pose.act * .5;
     mark.set('uFlow', flow); mark.set('uTime', T * (.07 + 0) % 1); for (const m of E.meshes) m.material.uniforms.uTime.value = (T * (pose.act > .5 ? .42 : .07)) % 1;
     opts.material.uniforms.uOn.value = pose.think; opts.material.uniforms.uT.value = T; opts.visible = pose.think > .01;
@@ -90,7 +100,11 @@ export function createStage({ reduced = false } = {}) {
   return {
     canvas, pose: () => pose,
     mount(el, name = 'rest', { snap = false, swayBy = 1 } = {}) { if (host !== el) { host = el; slot = el.querySelector('.mark-slot') || el; el.prepend(canvas); } goal = { ...POSES[name] }; sway = swayBy; if (snap) pose = { ...goal }; live = true; measure(); last = performance.now(); kick(); },
-    blend(a, b, k) { goal = mix(POSES[a], POSES[b], k); kick(); }, snap() { snapNext = true; },
+    blend(a, b, k) { goal = mix(POSES[a], POSES[b], k); kick(); }, snap() { snapNext = true; }, flag, preload(codes) { codes.forEach(texture); },
+    go(name, extra) { goal = { ...(typeof name === 'string' ? POSES[name] : name), ...extra }; kick(); }, mix: (a, b, k) => mix(a, b, k),
+    pose_: name => { const { z, cx, cy, ...p } = POSES[name]; return p; }, slot: () => fit ? [fit.x, fit.y] : [0, 0], size: () => fit ? fit.k : 1,
+    // pose that puts a point of the mark (its own units) at a place on screen (-1..1) at an absolute size (1 = as tall as the screen)
+    frame({ at: [x, y], on: [sx, sy], size, ...rest }) { const f = fit || { x: 0, y: 0, k: 1 }; return { ...REST, ...rest, z: size / f.k, cx: x - (sx - f.x) * 5 * W / H / size, cy: y - (sy - f.y) * 5 / size }; },
     draw() { if (reduced) { drawP = 1; return; } drawing = true; drawP = 0; t0 = performance.now(); mark.draw(0); kick(); },
     label(el, a) { labels.set(el, a); }, stop() { live = false; }, measure, renderOnce() { apply(performance.now()); },
   };

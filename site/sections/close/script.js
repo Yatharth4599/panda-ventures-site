@@ -1,7 +1,25 @@
 // The one place to add the contact address. Leave empty until the client confirms it.
 const CONTACT = '';
 
-export default function init(root) {
+const clamp = x => Math.min(1, Math.max(0, x)), ease = x => x * x * (3 - 2 * x);
+// The layers arrive apart, close into the mark, and the mark opens around the three lines.
+function inside(root, stage) {
+  const html = document.documentElement, box = root.querySelector('.re-form'), pin = root.querySelector('.pin'), lines = [...root.querySelectorAll('h2 span')], ways = root.querySelector('.ways');
+  const show = (el, k) => { el.style.opacity = k; el.style.transform = `translateY(${(1 - k) * 22}px)`; };
+  const read = () => {
+    if (!html.classList.contains('pinned')) { [...lines, ways].forEach(el => { el.style = ''; }); return; }
+    const b = box.getBoundingClientRect(); if (b.top > innerHeight * 1.2 || b.bottom < 0) return;
+    const p = clamp(-b.top / (b.height - innerHeight)); lines.forEach((l, i) => show(l, ease(clamp((p - .4 - i * .12) / .14)))); const w = ease(clamp((p - .78) / .14)); show(ways, w); ways.style.visibility = w < .02 ? 'hidden' : 'visible';
+    if (stage.canvas.parentElement !== pin) return;
+    const tall = innerWidth <= 760 || innerWidth < innerHeight, apart = stage.pose_('apart'), start = stage.frame({ ...apart, at: [0, 0], on: [0, -.04], size: tall ? .36 : .58 });
+    const end = stage.frame(tall ? { at: [-.55, 1.6], on: [0, .28], size: Math.min(1.2, 1.98 * innerWidth / innerHeight), ry: .02 } : { at: [-.75, 1.45], on: [0, .2], size: 1.24, ry: .03 });
+    stage.go(stage.mix(start, end, ease(clamp((p + .04) / .56))));
+  };
+  addEventListener('scroll', read, { passive: true }); addEventListener('resize', read); read();
+}
+
+export default function init(root, { stage, reduced } = {}) {
+  if (stage && !reduced) inside(root, stage);
   const $ = s => root.querySelector(s), tabs = [...root.querySelectorAll('[role=tab]')], said = $('.said'), plain = $('.plain'), slot = $('[data-contact]');
   const panel = t => document.getElementById(t.getAttribute('aria-controls'));
   let tab = tabs[0], mail = null;

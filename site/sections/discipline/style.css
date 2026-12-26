@@ -1,52 +1,91 @@
-/* The page is a sheet of paper. What we keep stays whole; each refusal is a slice cut off it, falling into the dark. */
-#discipline{background:var(--ground);overflow:hidden;overflow:clip;
-  --first:-1.8deg;--step:.93deg;--rise:3.2%;--pull:52%}
-#discipline .sheet{background:var(--paper);padding-top:var(--gap-section);padding-bottom:28px}
-#discipline .edge{margin-top:-1px;padding-top:var(--rise);background:var(--paper);clip-path:polygon(0% 0%,100% 0%,100% 0%,90% 9.2%,80% 18.6%,70% 28%,60% 37.5%,50% 47.1%,40% 57%,30% 67%,20% 77.3%,10% 88%,0% 100%)}
-#discipline .lede{margin-top:22px;max-width:44ch}
-#discipline .asks{margin-top:44px;display:grid;gap:24px}
-#discipline dt{font-size:15px;line-height:1.4;color:var(--ink-2)}
-#discipline dd{margin-top:3px;font:520 clamp(21px,1.75vw,25px)/1.2 var(--display);letter-spacing:-.01em;text-wrap:balance}
-#discipline .hw{margin-top:40px;padding-top:18px;border-top:1px solid var(--rule-ink);font-size:16px;line-height:1.5;color:var(--ink-2);max-width:48ch}
-#discipline .hw+.hw{margin-top:16px;padding-top:0;border-top:0}
-#discipline .hw strong{font-weight:600;color:var(--ink)}
+/* One page of paper. A black blade strikes a word, runs on into the cut, and the strip carrying the word falls away.
+   Four numbers drive each strip, 0 to 1, and script.js sets them from the scroll position:
+   --s the strike, --t the fall, --k the taper of the cut end, --o the reason. At rest (no script, reduced motion) all are 1. */
+#discipline{background:var(--ground)}
+#discipline .desk{container-type:inline-size;position:relative;overflow-x:clip;padding-bottom:clamp(64px,9vw,120px)}
 
-/* slices: real text in a box clipped to the blade of the mark */
-#discipline .cuts{padding-top:12px;padding-bottom:calc(4% + 44px)}
-#discipline .cuts li{--r:calc(var(--first) + var(--i)*var(--step));
-  margin:0 -8% 0 calc(-1*var(--pull));padding:24px calc(8% + var(--gutter)) 26px calc(var(--pull) + var(--gutter));
-  color:var(--ink);transform-origin:0 50%;transform:rotate(var(--r));
-  clip-path:polygon(0% 50%,1.9% 46.4%,3.9% 42.9%,6.1% 39.3%,8.3% 35.8%,10.6% 32.4%,13% 29%,15.6% 25.8%,18.2% 22.8%,21% 19.8%,23.9% 17.1%,26.9% 14.6%,30.1% 12.3%,33.4% 10.3%,36.8% 8.5%,40.3% 7.1%,44% 6%,70% 3%,100% 0%,100% 100%,70% 97.5%,44% 95%,40.7% 94.1%,37.4% 92.7%,34.3% 91.1%,31.2% 89.1%,28.2% 86.8%,25.3% 84.3%,22.5% 81.5%,19.8% 78.5%,17.1% 75.3%,14.4% 72%,11.9% 68.5%,9.4% 64.9%,7% 61.2%,4.6% 57.5%,2.3% 53.8%)}
-#discipline .cuts li+li{margin-top:4px}
-#discipline .cuts li:nth-child(1){--i:0;--tip:-4.6%;background:#dad3c8}
-#discipline .cuts li:nth-child(2){--i:1;--tip:-1.4%;background:#c7c0b5}
-#discipline .cuts li:nth-child(3){--i:2;--tip:2.5%;background:#b3aca1}
-#discipline .cuts li:nth-child(4){--i:3;--tip:7.2%;background:#a19a90}
-#discipline .cuts li:nth-child(5){--i:4;--tip:12.6%;background:#8f897f}
-#discipline .no{font:540 clamp(22px,2.2vw,32px)/1.16 var(--display);letter-spacing:-.014em;text-wrap:balance}
-#discipline .why{margin-top:6px;font-size:clamp(16px,1.1vw,18px);line-height:1.42;font-weight:500;max-width:none}
+/* sizes, all measured from the desk */
+#discipline .sheet,#discipline .fan{
+  --slant:-1.6deg;--lift:2.794cqw;            /* lift = tan(slant), so sheet and strips share one straight edge */
+  --size:clamp(36px,min(15cqw,9.6svh - 19px),72px);
+  --deep:max(calc(var(--size)*1.02 + 37px),12.1svh);
+  --word:calc(var(--deep) - 33px);
+  --nudge:-.015em;--tail:1.3em;--from:var(--gutter);--open:.8deg;--drop:1svh;--slip:0px}
+#discipline .sheet{position:relative;background:var(--paper);color:var(--ink);padding:clamp(88px,11.8svh,104px) 0 calc(var(--lift) + clamp(6px,2.2svh,22px));
+  clip-path:polygon(0 0,100% 0,100% calc(100% - var(--lift)),0 100%)}
+#discipline h2{font-size:clamp(28px,min(9.4cqw,5svh),44px)}
 
-@media(min-width:600px){
-  #discipline .asks{grid-template-columns:1fr 1fr;gap:28px clamp(28px,4vw,56px)}
-}
+#discipline .fan{transform:rotate(var(--slant));transform-origin:0 0}
+#discipline .fan li{--s:1;--t:1;--k:1;--o:1;--c:min(1,var(--k)*2.4);--tip:calc(40px - 46cqw);--full:calc(40px + 34cqw);
+  position:relative;height:calc(var(--deep) + 3px);margin:-3px -60px 0 -40px;padding:3px 60px 0 calc(40px + var(--from));
+  background:var(--paper);color:var(--ink);transform-origin:0 50%;
+  transform:translate(calc(var(--t)*var(--i)*var(--slip)),calc(var(--t)*(var(--i) + 1)*var(--drop))) rotate(calc(var(--t)*var(--i)*var(--open)));
+  clip-path:polygon(calc(var(--k)*1*var(--tip) + 0*var(--full)) calc(var(--c)*(3px + 1*(50% - 3px))),
+    calc(var(--k)*0.95*var(--tip) + 0.05*var(--full)) calc(var(--c)*(3px + 0.895*(50% - 3px))),
+    calc(var(--k)*0.88*var(--tip) + 0.12*var(--full)) calc(var(--c)*(3px + 0.761*(50% - 3px))),
+    calc(var(--k)*0.79*var(--tip) + 0.21*var(--full)) calc(var(--c)*(3px + 0.607*(50% - 3px))),
+    calc(var(--k)*0.68*var(--tip) + 0.32*var(--full)) calc(var(--c)*(3px + 0.447*(50% - 3px))),
+    calc(var(--k)*0.55*var(--tip) + 0.45*var(--full)) calc(var(--c)*(3px + 0.298*(50% - 3px))),
+    calc(var(--k)*0.4*var(--tip) + 0.6*var(--full)) calc(var(--c)*(3px + 0.174*(50% - 3px))),
+    calc(var(--k)*0.22*var(--tip) + 0.78*var(--full)) calc(var(--c)*(3px + 0.089*(50% - 3px))),
+    calc(var(--k)*0*var(--tip) + 1*var(--full)) calc(var(--c)*(3px + 0.06*(50% - 3px))),
+    100% calc(var(--c)*3px),
+    100% 100%,
+    calc(var(--k)*0*var(--tip) + 1*var(--full)) calc(100% - var(--c)*0.06*50%),
+    calc(var(--k)*0.22*var(--tip) + 0.78*var(--full)) calc(100% - var(--c)*0.089*50%),
+    calc(var(--k)*0.4*var(--tip) + 0.6*var(--full)) calc(100% - var(--c)*0.174*50%),
+    calc(var(--k)*0.55*var(--tip) + 0.45*var(--full)) calc(100% - var(--c)*0.298*50%),
+    calc(var(--k)*0.68*var(--tip) + 0.32*var(--full)) calc(100% - var(--c)*0.447*50%),
+    calc(var(--k)*0.79*var(--tip) + 0.21*var(--full)) calc(100% - var(--c)*0.607*50%),
+    calc(var(--k)*0.88*var(--tip) + 0.12*var(--full)) calc(100% - var(--c)*0.761*50%),
+    calc(var(--k)*0.95*var(--tip) + 0.05*var(--full)) calc(100% - var(--c)*0.895*50%),
+    calc(var(--k)*1*var(--tip) + 0*var(--full)) calc(100% - var(--c)*1*50%))}
+#discipline .fan li:nth-child(1){--i:0;--shade:.03}
+#discipline .fan li:nth-child(2){--i:1;--shade:.09}
+#discipline .fan li:nth-child(3){--i:2;--shade:.15}
+#discipline .fan li:nth-child(4){--i:3;--shade:.21}
+#discipline .fan li:nth-child(5){--i:4;--shade:.27}
+#discipline .fan li::after{content:"";position:absolute;inset:0;background:var(--ink);opacity:calc(var(--t)*var(--shade));pointer-events:none}
+
+#discipline .word{max-width:none;font:500 var(--size)/var(--word) var(--display);letter-spacing:-.035em;color:#6f695e;white-space:nowrap}
+#discipline .word s{position:relative;display:inline-block;top:var(--nudge);height:var(--word);text-decoration:none}
+#discipline .strike{position:absolute;left:-.3em;top:calc(-1*var(--nudge));width:calc(100% + .3em + var(--tail));height:100%;overflow:visible;fill:var(--ground);
+  --x:calc(-2em + var(--s)*(100% + 4em));clip-path:polygon(-1em -2%,calc(var(--x) - 1.9em) -2%,calc(var(--x) + 1.9em) 102%,-1em 102%)}
+#discipline .why{margin-top:1px;font-size:17px;line-height:24px;font-weight:500;opacity:var(--o)}
+
 @media(min-width:760px){
-  #discipline{--first:-2.6deg;--step:1.53deg;--rise:4.7%;--col:calc(var(--gutter) + 17%);--back:18%}
-  #discipline .cuts{padding-top:14px;padding-bottom:calc(6% + 48px)}
-  #discipline .cuts li{margin-left:calc(var(--tip) - var(--back));padding:20px calc(8% + var(--gutter)) 22px calc(var(--col) - var(--tip) + var(--back))}
-}
-@media(min-width:1024px){
-  #discipline{--first:-3.5deg;--step:2.25deg;--rise:6.6%;--back:0%;
-    --col:calc(max(var(--gutter),(100% - var(--max))/2) + .375*min(100% - 2*var(--gutter),var(--max)))}
-  #discipline .sheet{padding-bottom:12px}
-  #discipline .sheet .wrap{display:grid;grid-template-columns:37.5% 1fr;grid-template-rows:auto 1fr}
-  #discipline .say,#discipline .hw{padding-right:56px}
-  #discipline .asks{grid-column:2;grid-row:1/3;margin-top:4px;gap:36px clamp(32px,4vw,64px);align-content:start}
-  #discipline .hw{align-self:start;margin-top:28px;padding-top:0;border:0;max-width:44ch}
-  #discipline .cuts{padding-top:18px;padding-bottom:calc(8% + 40px)}
-  #discipline .cuts li+li{margin-top:0}
+  #discipline .sheet,#discipline .fan{
+    --slant:-2deg;--lift:3.492cqw;
+    --size:clamp(52px,min(7.2cqw,10.7svh),148px);--nudge:-.055em;--tail:1.75em;
+    --deep:max(calc(var(--size)*1.13),12svh);--word:var(--deep);
+    --from:26cqw;--open:1.05deg;--drop:calc(var(--size)*.1);--slip:.5cqw}
+  #discipline .sheet{padding:clamp(98px,11.6svh,132px) 0 calc(var(--lift) + clamp(4px,1.2svh,20px))}
+  #discipline h2{font-size:clamp(34px,min(4.7cqw,7.4svh),76px)}
+  #discipline .fan li{--tip:calc(40px + 1.4cqw + var(--i)*1.7cqw);--full:calc(40px + 35cqw + var(--i)*1cqw);display:grid;grid-template-columns:calc(var(--size)*7.15) auto;align-items:center;justify-content:start}
+  #discipline .why{margin:0;width:min-content;min-width:8.6em;font-size:clamp(18px,1.6cqw,27px);line-height:1.24;text-wrap:balance}
 }
 
-/* before the cut: slices lie closed against the sheet, parallel to its edge */
-#discipline .cuts li.held{transform:translateY(calc(-10px - var(--i)*5px)) rotate(var(--first))}
-#discipline .cuts li.fall{transition:transform 1s var(--ease)}
-@media(prefers-reduced-motion:reduce){#discipline .cuts li.held{transform:rotate(var(--r))}}
+/* an upright tablet: the words grow to fill the longer strips */
+@media(min-width:760px) and (orientation:portrait){
+  #discipline .sheet,#discipline .fan{--size:min(8.1cqw,11.2svh);--deep:clamp(calc(var(--size)*1.13),12svh,calc(var(--size)*1.7));--from:17cqw}
+  #discipline .fan li{--full:calc(40px + 26cqw + var(--i)*1cqw)}
+}
+
+/* the scrolling version: the desk stays put while the page is cut */
+@media(min-height:560px) and (prefers-reduced-motion:no-preference){
+  .js #discipline .track{height:220svh}
+  .js #discipline .desk{position:sticky;top:0;height:100svh;padding-bottom:0}
+  .js #discipline .fan li{--s:0;--t:0;--k:0;--o:0;will-change:transform}
+}
+
+/* what is left on the black */
+#discipline .asks{--edge:max(var(--gutter),50vw - var(--max)/2);--in:max(0px,26vw - var(--edge));padding-block:var(--gap-section);color:var(--ivory)}
+#discipline h3{font-size:clamp(34px,4.5vw,64px);line-height:1.04;letter-spacing:-.022em;font-weight:460}
+#discipline .asks ul{margin-top:clamp(64px,8vw,128px);display:grid;gap:clamp(38px,3.8vw,60px)}
+#discipline .asks li{--lit:1;position:relative;font:460 clamp(25px,3.9vw,58px)/1.08 var(--display);letter-spacing:-.02em;text-wrap:balance}
+#discipline .asks span{display:block;opacity:calc(.56 + .44*var(--lit))}
+#discipline .ray{display:none}
+@media(min-width:760px){
+  #discipline .asks li{padding-left:var(--in)}
+  #discipline .ray{display:block;position:absolute;left:calc(-1*var(--edge));top:.42em;width:calc(var(--in) + var(--edge) - 32px);height:.2em;fill:var(--ivory);opacity:var(--lit);transform:scaleX(var(--lit));transform-origin:0 50%}
+}

@@ -1,7 +1,7 @@
 // node --test site/sections/economy/logic.test.mjs
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { evaluate, phrase, sentence, contact, clampLimit, money, REQUESTS, DEFAULT_RULE, STAGES, KINDS } from './logic.js';
+import { evaluate, phrase, sentence, clampLimit, reach, amountAt, round, short, summary, LIMIT, money, REQUESTS, DEFAULT_RULE, STAGES, KINDS } from './logic.js';
 
 const req = id => REQUESTS.find(r => r.id === id);
 const rule = o => ({ ...DEFAULT_RULE, ...o });
@@ -47,9 +47,26 @@ test('the sentence reads correctly', () => {
   assert.equal(sentence({ limit: 1000, named: false, agents: false, new: false }), 'Your agent may not pay named suppliers, other agents or new sellers, not even $1,000 at a time.');
   for (let m = 0; m < 8; m++) assert.equal(phrase(Object.fromEntries(KINDS.map((k, i) => [k, !!(m & (1 << i))]))).length, 4);
 });
-test('contact point: fits, touches, shut', () => {
-  assert.equal(contact(60, 100), 1); assert.equal(contact(60, 0), 1);
-  const t = contact(225, 100); assert.ok(Math.abs(225 * 4 * t * (1 - t) - 100) < 1e-9);
+test('reach grows with the amount and can be read back', () => {
+  assert.equal(reach(LIMIT.max), 1); assert.equal(reach(0), 0);
+  for (let n = 50; n <= 1000; n += 50) { assert.ok(reach(n) > reach(n - 50)); assert.equal(clampLimit(amountAt(reach(n))), n); }
+});
+test('a round shows every kind of outcome, and starts with what changed', () => {
+  const ids = (r, f) => round(r, f).map(q => q.id);
+  assert.deepEqual(ids(DEFAULT_RULE), ['compute', 'report', 'pallets', 'slot', 'stock']);
+  assert.deepEqual(ids(DEFAULT_RULE, 'stock'), ['stock', 'compute', 'report', 'pallets', 'slot']);
+  assert.ok(ids(rule({ new: true })).includes('stranger'));
+  assert.deepEqual([...new Set(round(DEFAULT_RULE).map(q => evaluate(q, DEFAULT_RULE).verdict))].sort(), ['refused', 'returned', 'settled']);
+});
+test('the short verdict is one to four words and names the real reason', () => {
+  const say = (id, r) => short(evaluate(req(id), r), req(id), r);
+  assert.equal(say('stock', DEFAULT_RULE), 'Over your limit'); assert.equal(say('pallets', DEFAULT_RULE), 'Not allowed');
+  assert.equal(say('stock', rule({ named: false })), 'Not allowed'); assert.equal(say('stranger', rule({ new: true })), 'Not known');
+  for (const q of REQUESTS) for (const limit of [50, 400, 1000]) for (let m = 0; m < 8; m++) {
+    const r = { limit, named: !!(m & 1), agents: !!(m & 2), new: !!(m & 4) }, n = short(evaluate(q, r), q, r).split(' ').length;
+    assert.ok(n >= 1 && n <= 4);
+  }
+  assert.match(summary(DEFAULT_RULE), /at a time\. Compute \$180: settled\. .*Stock \$900: over your limit\.$/);
 });
 test('limits are clamped and stepped', () => {
   assert.equal(clampLimit(-5), 50); assert.equal(clampLimit(5000), 1000); assert.equal(clampLimit(412), 400);

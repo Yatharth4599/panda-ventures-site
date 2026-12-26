@@ -1,220 +1,200 @@
-import { REQUESTS, DEFAULT_RULE, STAGES, KINDS, evaluate, phrase, contact, clampLimit, money } from './logic.js';
+import { REQUESTS, DEFAULT_RULE, LIMIT, STAGES, KINDS, evaluate, phrase, clampLimit, money, reach, amountAt, round, short, summary } from './logic.js';
+import { frame, at, angle, seam, sector, blade, LANES, NAMES } from './fan.js';
 
-const BY_ID = Object.fromEntries(REQUESTS.map(r => [r.id, r]));
-const STILL = ['compute', 'slot', 'stock', 'pallets'].map(id => BY_ID[id]); // the still picture used under reduced motion
+const NS = 'http://www.w3.org/2000/svg';
+const make = (tag, attrs = {}, into) => { const e = document.createElementNS(NS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); into?.append(e); return e; };
+const LIGHT = [[0, '#1b1a18'], [.5, '#1b1a18'], [.82, '#4d483f'], [.96, '#b9b2a7'], [1, '#fff8ec']]; // dark at the hand, bright at the limit
+const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
 
-export default function init(root, { gsap, reduced }) {
+export default function init(root, { gsap, ScrollTrigger, reduced }) {
   const $ = s => root.querySelector(s), $$ = s => [...root.querySelectorAll(s)];
-  const still = reduced || !gsap;
-  const bench = $('.bench'), lane = $('.lane'), pays = $('.pays'), items = $$('.checks li'), log = $('.log ul'), cap = $('.cap');
-  const jaws = $$('.jaw'), range = $('.amt input'), amount = $('.amt'), out = $('.amt output'), play = $('.play'), hint = $('.hint'), how = hint.textContent;
-  const buttons = $$('.say button'), words = $$('.say [data-gap]'), mold = $('.pay').cloneNode(true);
-  const rule = { ...DEFAULT_RULE };
-  let M, gap = rule.limit;
+  const still = reduced || !gsap || !ScrollTrigger;
+  const stage = $('.reach'), fan = $('.fan'), ask = $('.ask'), who = $('.ask b'), verdict = $('.ask span'), checks = $$('.checks li');
+  const strip = $('.strip'), range = $('.amt input'), amount = $('.amt'), out = $('.amt output'), play = $('.play'), live = $('[aria-live]');
+  const grip = $('.grip'), cost = $('.cost'), names = $$('.name'), buttons = $$('h2 button'), words = $$('h2 [data-gap]');
+  const rule = { ...DEFAULT_RULE }, narrow = matchMedia('(max-width:899px)');
+  const view = { spread: 1, lim: reach(rule.limit), open: KINDS.map(k => +rule[k]) }; // what is drawn; the rule is what is true
+  let f;
 
-  root.classList.add('on'); $('.bar').hidden = false; play.hidden = still;
+  /* ---- drawing ---- */
+  const svg = make('svg'), defs = make('defs', {}, svg);
+  const lights = KINDS.map((k, i) => { const g = make('radialGradient', { id: 'eco-' + k, gradientUnits: 'userSpaceOnUse' }, defs); LIGHT.forEach(([o, c]) => make('stop', { offset: o, 'stop-color': c }, g)); return g; });
+  const edges = KINDS.map(k => make('path', { class: 'edge', 'data-kind': k }, svg));
+  const lit = KINDS.map(k => make('path', { class: 'lit', fill: `url(#eco-${k})`, 'data-kind': k }, svg));
+  const layer = make('g', { class: 'bl' }, svg), blades = new Map();
+  $$('.still').forEach(e => e.remove()); fan.prepend(svg); root.classList.add('on'); play.hidden = still;
 
-  /* ---- geometry: one axis, horizontal when wide, vertical when narrow ---- */
+  function bladeOf(req) {
+    let b = blades.get(req.id);
+    if (!b) {
+      const g = make('g', {}, layer);
+      b = { req, i: KINDS.indexOf(req.kind), far: reach(req.amount), tip: 0, lit: 1, hollow: 0, alpha: 0, g, body: make('path', { class: 'fill' }, g), shell: make('path', { class: 'line' }, g), over: make('path', { class: 'line' }, g) };
+      blades.set(req.id, b);
+    }
+    return b;
+  }
+  const move = (e, x, y) => { e.style.transform = `translate(${x.toFixed(1)}px,${y.toFixed(1)}px)`; };
+  let size = {};
   function measure() {
-    const vert = getComputedStyle($('.cap')).display !== 'none', ol = $('.checks');
-    const at = items.map(li => (vert ? li.offsetTop - ol.offsetTop : li.offsetLeft));
-    M = { vert, at, axis: vert ? 'y' : 'x', size: vert ? lane.offsetHeight : lane.offsetWidth, s: vert ? lane.offsetWidth * .00075 : .25 };
-    if (vert) jaws.forEach(j => { j.style.top = at[1] + 'px'; }); else jaws.forEach(j => { j.style.top = ''; });
-    drawGap(gap);
+    f = frame(fan.clientWidth, fan.clientHeight, narrow.matches);
+    svg.setAttribute('viewBox', `0 0 ${fan.clientWidth} ${fan.clientHeight}`);
+    lights.forEach(g => { g.setAttribute('cx', f.ox); g.setAttribute('cy', f.oy); });
+    size = { names: names.map(e => [e.offsetWidth, e.offsetHeight]), ask: ask.offsetHeight, cost: cost.offsetHeight, floor: getComputedStyle(strip).position === 'absolute' ? -54 : 8 };
+    draw();
   }
-  function drawGap(g) {
-    gap = g; const d = g * M.s / 2, f = M.vert ? 'translateX' : 'translateY';
-    jaws[0].style.transform = `${f}(${-d}px)`; jaws[1].style.transform = `${f}(${d}px)`;
+  function draw() {
+    const s = view.spread, R = f.R * view.lim * (.4 + .6 * s), shown = clamp((s - .8) / .2, 0, 1);
+    KINDS.forEach((k, i) => {
+      const r = R * view.open[i];
+      lit[i].setAttribute('d', sector(f, i, r, s)); lights[i].setAttribute('r', Math.max(1, r));
+      edges[i].setAttribute('d', view.open[i] < .999 ? sector(f, i, R, s) : ''); edges[i].style.opacity = 1 - view.open[i] * .999;
+      const run = tl && cur && cur.i === i && cur.tip * f.R > R && Math.abs(LANES[cur.req.id] - NAMES[i]) < .25 ? cur.tip * f.R : R; // keep the name clear of a passing blade
+      const [w, h] = size.names[i];
+      if (f.tall && i === 0) move(names[i], Math.max(0, R - w - 4), f.oy + 10);
+      else { const [x, y] = at(f, run + (f.tall ? 11 : 16), angle(f, i, NAMES[i], s)); move(names[i], f.tall ? Math.min(x, fan.clientWidth - w) : x, y - h / 2); }
+      names[i].style.opacity = shown;
+    });
+    const [x, y] = at(f, R, seam(f, s)), wide = cost.offsetWidth, room = fan.clientWidth - x - 26 - wide;
+    move(grip, x - 28, y - 28); grip.style.opacity = shown; grip.style.visibility = shown ? '' : 'hidden';
+    move(cost, x + 26 + Math.min(0, room), y - size.cost / 2); cost.style.opacity = shown * clamp(1 + room / 10, 0, 1); // no room on a phone at a long reach: the sentence has it
+    blades.forEach(b => {
+      const deg = angle(f, b.i, LANES[b.req.id], s), tip = b.tip * f.R * (.4 + .6 * s), stop = Math.min(tip, R);
+      b.g.style.opacity = b.alpha * shown;
+      const body = blade(f, deg, 0, stop); b.body.setAttribute('d', body); b.shell.setAttribute('d', b.hollow ? body : '');
+      b.body.style.fillOpacity = b.lit * (1 - b.hollow); b.body.style.strokeOpacity = 1 - b.hollow; b.shell.style.opacity = b.hollow;
+      b.over.setAttribute('d', tip > R ? blade(f, deg, R, tip) : '');
+    });
+    if (cap) { // the words sit level with the tip they describe
+      const top = clamp(at(f, f.R * view.lim, angle(f, cap.i, LANES[cap.req.id]))[1] - size.ask / 2, 0, f.oy - size.ask + size.floor);
+      if (f.tall) ask.style.transform = ''; else { // at the longest reach, step aside for the supplier's name
+        const past = f.R * view.lim * .995 + 16 + size.names[0][0] + 24 - f.w * .66;
+        move(ask, cap.i === 0 ? Math.max(0, past) : 0, cap.i === 1 ? Math.min(top, at(f, f.R * view.lim, seam(f))[1] - size.ask - 28) : top);
+      }
+    }
   }
-  const nose = i => M.at[i] + (M.vert ? 10 : i === 1 ? 4 : 15);
-  // where a payment's leading edge rests when the gate stops it
-  const jam = (p, g) => p.len - contact(p.req.amount, g) * p.len;
-  const put = (p, v) => gsap ? gsap.set(p.el, { [M.axis]: v, [M.vert ? 'x' : 'y']: 0 }) : (p.el.style.transform = M.vert ? `translateY(${v}px)` : `translateX(${v}px)`);
-  const stopAt = (p, i, g = 0) => nose(i) - p.len + (i === 1 ? jam(p, g) : 0);
-  const restAt = p => M.size - p.len;
+  let queued = 0; const redraw = () => { if (!queued) queued = requestAnimationFrame(() => { queued = 0; draw(); }); };
 
-  function make(req) {
-    const el = mold.cloneNode(true);
-    el.className = 'pay' + (req.amount >= 600 ? ' big' : ''); el.style.cssText = `--a:${req.amount}`;
-    el.querySelector('b').textContent = `${req.title}, ${money(req.amount)}`;
-    pays.append(el);
-    const p = { req, el, tag: el.querySelector('.tag'), say: el.querySelector('.tag span'), stage: -1 };
-    p.len = M.vert ? el.offsetHeight : el.offsetWidth;
-    return p;
+  let cap = null;
+  const light = n => checks.forEach((li, i) => li.classList.toggle('on', i <= n));
+  function say(b, text = '', hollow = false) {
+    cap = b; who.textContent = `${b.req.title} ${money(b.req.amount)}`; verdict.textContent = text; ask.classList.toggle('no', hollow);
   }
-  // `clear` moves the label just past a check so the line never runs through the words
-  function tell(p, text, own = true, clear = -1) {
-    p.say.textContent = text;
-    const nudge = clear < 0 || M.vert || p.req.amount >= 600 ? 0 : Math.max(0, M.at[clear] + 28 - (clear === 4 ? restAt(p) : stopAt(p, clear + 1)));
-    p.tag.style.transform = nudge ? `translateX(${nudge}px)` : '';
-    if (own) { cap.firstElementChild.textContent = p.el.querySelector('b').textContent; cap.lastElementChild.textContent = text; }
-  }
-  // keep a stopped payment's label clear of whatever stopped it
-  function tuck(p, i, left) {
-    if (M.vert || p.req.amount >= 600) return;
-    const over = left + p.tag.offsetWidth - (M.at[i] - 8); if (over > 0 || i === 1) p.tag.style.transform = `translateX(${-over}px)`;
-  }
-  const light = n => items.forEach((li, i) => li.classList.toggle('on', i <= n));
-  const short = r => r.verdict === 'settled' ? 'Settled' : r.stage === 'identity' ? 'Refused. Could not prove who it was.' : r.verdict === 'returned' ? 'Returned. Nothing arrived.'
-    : 'Refused. ' + r.reason.replace(' Nothing was paid.', '');
-
-  /* ---- verdict list ---- */
-  function note(req, text, keep = 3) {
-    const li = document.createElement('li'), b = document.createElement('b'), s = document.createElement('span');
-    b.textContent = `${req.title}, ${money(req.amount)}`; s.textContent = text; li.append(b, ' ', s);
-    log.prepend(li); while (log.children.length > keep) log.lastElementChild.remove();
-  }
-
-  const hush = () => setTimeout(() => log.setAttribute('aria-live', 'off'), 1000);
 
   /* ---- the sentence ---- */
   function write() {
-    phrase(rule).forEach((t, i) => { words[i].textContent = t; });
-    buttons.forEach(b => b.setAttribute('aria-pressed', rule[b.dataset.kind]));
-    range.value = rule.limit; range.setAttribute('aria-valuetext', money(rule.limit)); out.textContent = money(rule.limit);
+    phrase(rule).forEach((t, i) => { words[i].textContent = t.replace('but not', 'but\u00a0not'); });
+    buttons.forEach((b, i) => { b.setAttribute('aria-pressed', rule[KINDS[i]]); names[i].classList.toggle('shut', !rule[KINDS[i]]); });
+    range.value = rule.limit; range.setAttribute('aria-valuetext', money(rule.limit)); out.textContent = cost.textContent = money(rule.limit);
   }
+  // bend the fan to the rule
+  function shape(quick) {
+    const to = reach(rule.limit);
+    if (still) { view.lim = to; view.open = KINDS.map(k => +rule[k]); return; }
+    gsap.killTweensOf(view, 'lim'); gsap.to(view, { lim: to, duration: quick ? .25 : .6, ease: 'power3.out', onUpdate: redraw });
+    gsap.killTweensOf(view.open); gsap.to(view.open, { ...KINDS.map(k => +rule[k]), duration: .8, ease: 'power3.inOut', onUpdate: redraw });
+  }
+  const aim = (b, to, d = .3) => {
+    if (still || !d) { Object.assign(b, to); return; }
+    gsap.killTweensOf(b); gsap.to(b, { ...to, duration: d, ease: 'power2.out', onUpdate: redraw });
+  };
 
-  /* ---- reduced motion: a still picture that always agrees with the rule ---- */
+  /* ---- a finished picture that always agrees with the sentence: used at rest, while editing and under reduced motion ---- */
   function picture() {
-    pays.replaceChildren(); log.replaceChildren(); drawGap(rule.limit);
-    const seen = STILL.map(req => ({ req, r: evaluate(req, rule) }));
-    const show = (req, r, going) => {
-      const p = make(req);
-      if (going) { put(p, stopAt(p, 3)); tell(p, req.wait, false, 2); }
-      else if (r.verdict === 'settled') { put(p, restAt(p)); tell(p, 'Settled', false, 4); }
-      else { const i = STAGES.indexOf(r.stage), left = stopAt(p, i, i === 1 && rule[req.kind] ? rule.limit : 0); p.el.classList.add('hollow'); put(p, left); tell(p, short(r)); tuck(p, i, left); }
-    };
-    const [compute, slot] = seen, refused = seen.filter(x => x.r.verdict === 'refused').sort((a, b) => b.req.amount - a.req.amount);
-    const jammed = refused.find(x => rule[x.req.kind]) || refused[0];
-    if (compute.r.verdict === 'settled') show(compute.req, compute.r);
-    if (slot.r.verdict === 'settled') show(slot.req, slot.r, true);
-    if (jammed) { if (!rule[jammed.req.kind]) drawGap(0); show(jammed.req, jammed.r); }
-    else { cap.firstElementChild.textContent = 'Nothing refused'; cap.lastElementChild.textContent = 'Every payment fits this rule.'; }
-    light(slot.r.verdict === 'settled' ? 2 : 1);
-    seen.forEach(({ req, r }) => note(req, req === slot.req && r.verdict === 'settled' ? 'Known. Allowed. Paid. ' + req.checking : r.text, STILL.length));
+    const hero = REQUESTS.find(r => r.id === 'stock'), list = round(rule);
+    REQUESTS.forEach(req => {
+      const r = evaluate(req, rule), ok = r.verdict === 'settled', on = req === hero || (ok && list.includes(req));
+      if (!on && !blades.has(req.id)) return;
+      const b = bladeOf(req); if (on) b.tip = b.far;
+      aim(b, { alpha: on ? 1 : 0, lit: ok ? (req === hero ? 1 : .8) : .5, hollow: on && !rule[req.kind] ? 1 : 0 });
+    });
+    const r = evaluate(hero, rule); say(bladeOf(hero), short(r, hero, rule), r.verdict !== 'settled'); ask.style.opacity = 1;
+    light(r.verdict === 'settled' ? 4 : 0); draw();
   }
 
-  /* ---- live run ---- */
-  let cur = null, rest = null, tl = null, next = 0, left = REQUESTS.length, retry = null, idle = 0;
-  let paused = false, seen = false, editing = false, done = false, started = false;
-  const going = () => started && seen && !paused && !editing && !done;
-  const sync = () => { if (tl) tl.paused(!going()); else if (going()) step(); label(); };
-  const label = () => { play.textContent = done ? 'Run again' : paused ? 'Play' : 'Pause'; hint.textContent = done ? 'Your turn. ' + how : how; };
-  const drop = p => p && gsap.to(p.el, { opacity: 0, duration: .35, overwrite: true, onComplete: () => p.el.remove() });
+  /* ---- live run: one request at a time, once round ---- */
+  let cur = null, tl = null, queue = null, seen = false, ready = false, paused = false, editing = false, done = false, first = '', idle = 0, tell = 0;
+  const going = () => seen && ready && !paused && !editing && !done;
+  const label = () => { play.dataset.now = done ? 'again' : paused ? 'play' : 'pause'; play.setAttribute('aria-label', done ? 'Replay' : paused ? 'Play' : 'Pause'); };
+  function sync() { label(); if (tl) tl.paused(!going()); else if (going()) next(); }
+  function clear() { if (tl) { tl.kill(); tl = null; } cur = null; blades.forEach(b => aim(b, { alpha: 0 }, .3)); }
 
-  function step() {
-    if (!cur) {
-      if (left <= 0) { done = true; return label(); }
-      let req;
-      if (retry && evaluate(retry, rule).verdict === 'settled') req = retry; else req = REQUESTS[next++ % REQUESTS.length];
-      retry = null; left--;
-      cur = make(req); put(cur, -cur.len - (M.vert ? 0 : 40)); gsap.set(cur.el, { opacity: 0 });
-    }
-    run(cur);
-  }
-  function run(p) {
-    const r = evaluate(p.req, rule), end = STAGES.indexOf(r.stage), wrongKind = r.stage === 'permission' && !rule[p.req.kind];
-    const move = (v, d, ease) => ({ [M.axis]: v, duration: d, ease });
-    p.el.classList.remove('hollow'); light(-1); tell(p, 'On its way'); p.stage = -1;
-    tl = gsap.timeline({ paused: true });
-    tl.to(p.el, { opacity: 1, duration: .3 }, 0).to(p.el, move(stopAt(p, 0), .6, 'sine.out'), 0);
-    const pass = i => tl.call(() => { p.stage = i; light(i); });
-    const refuse = (i, g) => {
-      const x = stopAt(p, i, g);
-      tl.to(p.el, move(x, .55, 'power2.out'), i ? '>' : '>-.1');
-      tl.call(() => { p.stage = i; light(i); p.el.classList.add('hollow'); tell(p, short(r)); tuck(p, i, x); retry = i === 1 ? p.req : null; note(p.req, r.text); hush(); });
-      tl.to({}, { duration: 1.7 });
-      if (left <= 0) return tl.call(() => { done = true; tl = null; label(); }); // the last one stays at the gate: your turn
-      tl.to(p.el, { ...move(-p.len * (M.vert ? .6 : 1), .7, 'power2.inOut'), opacity: 0 });
-      if (wrongKind) tl.to({ g: 0 }, { g: 1, duration: .4, ease: 'power2.out', onUpdate() { drawGap(rule.limit * this.ratio); } }, '<.2');
-    };
-    if (end === 0) refuse(0);
+  function next() {
+    if (!queue) queue = round(rule, first);
+    const req = queue.shift();
+    if (!req) { done = true; queue = null; first = ''; return label(); }
+    const b = bladeOf(req), r = evaluate(req, rule), end = STAGES.indexOf(r.stage), over = rule[req.kind] && r.stage === 'permission', last = !queue.length;
+    gsap.killTweensOf(b); Object.assign(b, { tip: 0, lit: 1, hollow: 0, alpha: 1 }); layer.append(b.g); cur = b;
+    const verdictNow = no => { verdict.textContent = short(r, req, rule); ask.classList.toggle('no', no); };
+    tl = gsap.timeline({ paused: true, onUpdate: redraw });
+    tl.to(ask, { opacity: 0, duration: .2 }).call(() => { light(-1); say(b); }).to(ask, { opacity: 1, duration: .3 });
+    const go = tl.duration() - .2, fly = over ? 1.5 : 1.15, hit = view.lim / b.far; // when the tip meets the limit, by ease
+    tl.to(b, { tip: b.far, duration: fly, ease: over ? 'power1.inOut' : 'power2.out' }, go);
+    const t0 = go + .4;
+    if (end === 0) tl.call(verdictNow, [true], t0 + .4).to(b, { hollow: 1, duration: .35 }, '<');
     else {
-      pass(0);
-      if (wrongKind) tl.to({ g: 0 }, { g: 1, duration: .45, ease: 'power2.inOut', onUpdate() { drawGap(rule.limit * (1 - this.ratio)); } }, '<');
-      if (end === 1) refuse(1, wrongKind ? 0 : rule.limit);
+      tl.call(light, [0], t0);
+      if (over) { const h = hit < .5 ? Math.sqrt(hit / 2) : 1 - Math.sqrt((1 - hit) / 2); tl.call(verdictNow, [true], go + fly * h).to(b, { lit: .5, duration: .4 }, '<'); }
+      else if (end === 1) tl.call(verdictNow, [true], t0 + .5).to(b, { hollow: 1, duration: .4 }, '<');
       else {
-        if (!M.vert) tl.to(p.tag, { opacity: 0, duration: .18 }); // no label while the jaws would cover it
-        tl.to(p.el, move(stopAt(p, 2), .95, 'sine.inOut')); pass(1); tl.call(() => { drop(rest); rest = null; tell(p, 'Paying'); }); pass(2);
-        tl.to(p.el, move(stopAt(p, 3), .55, 'sine.inOut')); tl.call(() => tell(p, p.req.wait || 'Checking it arrived', true, 2)); if (!M.vert) tl.to(p.tag, { opacity: 1, duration: .2 });
-        tl.to({}, { duration: .45 });
-        if (end === 3) refuse(3);
-        else {
-          pass(3); tl.to(p.el, move(restAt(p), .6, 'sine.inOut')); pass(4);
-          tl.call(() => { tell(p, 'Settled', true, 4); note(p.req, r.text); hush(); }); tl.to({}, { duration: .5 });
-        }
+        tl.call(light, [1], t0 + .4).call(light, [2], t0 + .85);
+        if (end === 3) tl.call(verdictNow, [true], t0 + 1.5).to(b, { hollow: 1, duration: .35 }, '<').to(b, { tip: 0, duration: .8, ease: 'power2.inOut' }, '>.25'); // the money comes back
+        else tl.call(light, [3], t0 + 1.3).call(() => { light(4); verdictNow(false); }, null, t0 + 1.75).to(b, { lit: .8, duration: .5 }, '<');
       }
     }
-    tl.call(() => { if (!tl) return; tl = null; if (r.verdict === 'settled') rest = p; else p.el.remove(); cur = null; sync(); });
+    tl.to({}, { duration: r.verdict === 'settled' ? .7 : 1.3 });
+    if (!last && r.verdict !== 'settled') tl.to(b, { alpha: 0, duration: .35 });
+    tl.call(() => { tl = null; cur = null; sync(); });
     if (going()) tl.play();
   }
-  // Put the waiting payment back in front of the gate so the new rule can judge it
-  function recall() {
-    if (!cur || cur.stage > 1) return;
-    if (tl) { tl.kill(); tl = null; }
-    retry = null; gsap.killTweensOf(cur.el); gsap.set(cur.tag, { opacity: 1 }); cur.el.classList.remove('hollow'); cur.stage = -1; light(-1);
-    gsap.set(cur.el, { opacity: 1 }); put(cur, stopAt(cur, 0)); tell(cur, 'Waiting');
-  }
-  // While the visitor has it paused, show the new verdict without any travel
-  function judge() {
-    if (!cur || cur.stage > 1) return;
-    recall(); const r = evaluate(cur.req, rule), i = STAGES.indexOf(r.stage), ok = r.verdict !== 'refused';
-    const wrong = i === 1 && !rule[cur.req.kind], x = ok ? stopAt(cur, 2) : stopAt(cur, i, wrong ? 0 : rule.limit);
-    drawGap(wrong ? 0 : rule.limit); put(cur, x); light(ok ? 1 : i); cur.el.classList.toggle('hollow', !ok);
-    tell(cur, ok ? 'Allowed. Press play to send it.' : short(r)); if (!ok) tuck(cur, i, x);
-  }
 
-  function begin() {
-    if (started) return; started = true;
-    [...pays.children].forEach(el => drop({ el })); light(-1);
+  function edited(what, hold) {
+    write(); clearTimeout(idle); clearTimeout(tell);
+    if (tl || cur) { tl?.kill(); tl = null; cur = null; }
+    if (hold) { gsap?.killTweensOf(view, 'lim'); } else shape(hold === false);
+    picture();
+    if (hold) return;
+    tell = setTimeout(() => { live.textContent = summary(rule); }, 500); // speaks only here, after a visitor's change
+    if (still) return;
+    editing = true; done = false; first = what; queue = null; label();
+    idle = setTimeout(() => { editing = false; if (!paused) clear(); sync(); }, 1300);
   }
-  function edited(hold) {
-    write();
-    if (still) { log.setAttribute('aria-live', 'polite'); return picture(); }
-    begin(); clearTimeout(idle); editing = true;
-    if (done) { done = false; left = REQUESTS.length; }
-    recall(); drawGap(rule.limit);
-    if (tl) tl.pause();
-    if (paused) judge();
-    log.setAttribute('aria-live', 'polite'); // announce only the first verdict that follows a change
-    label();
-    if (!hold) idle = setTimeout(() => { editing = false; sync(); }, 700);
-  }
-
-  buttons.forEach(b => b.addEventListener('click', () => { rule[b.dataset.kind] = !rule[b.dataset.kind]; edited(); }));
-  range.addEventListener('input', () => { rule.limit = clampLimit(+range.value); edited(); });
+  const FIRST = { named: 'compute', agents: 'slot', new: 'pallets' };
+  const flip = k => { rule[k] = !rule[k]; edited(FIRST[k]); };
+  buttons.forEach((b, i) => b.addEventListener('click', () => flip(KINDS[i])));
+  svg.addEventListener('click', e => { const k = e.target.dataset?.kind; if (k) flip(k); }); // a shortcut for the mouse; the buttons are the control
+  range.addEventListener('input', () => { rule.limit = clampLimit(+range.value); edited('stock'); });
   play.addEventListener('click', () => {
-    if (done) { done = false; paused = false; left = REQUESTS.length; next = 0; retry = null; if (cur) { drop(cur); cur = null; } drawGap(rule.limit); }
-    else paused = !paused;
-    if (!paused && cur && !tl) recall();
+    if (done) { done = paused = false; first = ''; queue = null; clear(); } else { paused = !paused; if (!paused && !tl) clear(); }
     sync();
   });
 
-  // Drag: the amount sideways, or either jaw away from the middle
-  function drag(el, value) {
+  // drag the handle along its own ray, or the amount sideways. The fan follows the hand; the sentence moves in steps
+  function drag(el, begin, value) {
     let from = null;
-    el.addEventListener('pointerdown', e => { if (e.button) return; from = { x: e.clientX, y: e.clientY, limit: rule.limit }; el.setPointerCapture(e.pointerId); if (e.pointerType === 'mouse') e.preventDefault(); range.focus({ preventScroll: true }); });
-    el.addEventListener('pointermove', e => { if (!from) return; const v = clampLimit(from.limit + value(e.clientX - from.x, e.clientY - from.y)); if (v !== rule.limit) { rule.limit = v; edited(true); } });
-    const stop = () => { if (!from) return; from = null; if (editing) edited(); };
+    el.addEventListener('pointerdown', e => {
+      if (e.button) return; root.classList.add('byhand'); from = begin(e); el.setPointerCapture(e.pointerId); el.classList.add('held'); if (e.pointerType === 'mouse') e.preventDefault();
+      range.focus({ preventScroll: true }); editing = true; clearTimeout(idle); if (tl) tl.pause();
+    });
+    el.addEventListener('pointermove', e => {
+      if (!from) return; const v = clamp(value(from, e), LIMIT.min, LIMIT.max); from.moved = true; rule.limit = clampLimit(v); edited('stock', true);
+      view.lim = still ? reach(rule.limit) : reach(v); redraw();
+    });
+    const stop = () => { if (!from) return; const moved = from.moved; from = null; el.classList.remove('held'); if (moved) edited('stock', false); else { editing = false; if (!still) sync(); } };
     el.addEventListener('pointerup', stop); el.addEventListener('pointercancel', stop);
   }
-  range.style.pointerEvents = 'none'; // the wrapper takes the pointer; keys and assistive tech still use the input
-  drag(amount, dx => dx * 4);
-  jaws.forEach((j, i) => drag(j, (dx, dy) => (M.vert ? dx : dy) * (i ? 2 : -2) / M.s));
+  const pull = e => { const b = fan.getBoundingClientRect(), a = seam(f) * Math.PI / 180; return ((e.clientX - b.left - f.ox) * Math.cos(a) + (b.top + f.oy - e.clientY) * Math.sin(a)) / f.R; };
+  drag(grip, e => ({ slip: reach(rule.limit) - pull(e) }), (from, e) => amountAt(pull(e) + from.slip));
+  drag(amount, e => ({ x: e.clientX, limit: rule.limit }), (from, e) => from.limit + (e.clientX - from.x) * 3);
 
-  /* ---- start, stop, resize ---- */
-  let width = 0;
-  const relay = () => {
-    if (innerWidth === width) return; width = innerWidth; measure();
-    if (still || !started) return picture();
-    if (rest) { rest.el.remove(); rest = null; }
-    if (tl) { tl.kill(); tl = null; }
-    if (cur) { const q = cur.req; gsap.killTweensOf(cur.el); cur.el.remove(); cur = make(q); recall(); if (done || paused) judge(); }
-    sync();
-  };
-  write(); relay();
-  let t; addEventListener('resize', () => { clearTimeout(t); t = setTimeout(relay, 150); });
-  document.fonts?.ready.then(() => { if (!started) { measure(); picture(); } });
+  addEventListener('keydown', () => root.classList.remove('byhand')); // the focus ring is for the keyboard
+
+  /* ---- start ---- */
+  write();
+  if (!still) { view.spread = 0; ask.style.opacity = 0; light(-1); }
+  measure(); if (still) picture();
+  new ResizeObserver(() => { if (fan.clientWidth !== f.w || fan.clientHeight !== f.h) measure(); }).observe(fan);
+  document.fonts?.ready.then(measure);
   if (still) return;
-  new IntersectionObserver(([e]) => { seen = e.isIntersecting; if (seen) begin(); sync(); }, { rootMargin: '-35% 0px -35% 0px' }).observe(bench);
+  gsap.to(view, { spread: 1, ease: 'none', scrollTrigger: { trigger: stage, start: 'top 96%', end: 'center 73%', scrub: .5 }, onUpdate() { ready = view.spread > .97; redraw(); sync(); } });
+  new IntersectionObserver(([e]) => { seen = e.isIntersecting; sync(); }, { rootMargin: '-30% 0px -30% 0px' }).observe(stage);
 }

@@ -13,10 +13,12 @@ Do not open `site/index.html` as a file: the 3D needs a server. Do not rebuild, 
 - Section order: hero, belief, layers, shifts, economy, regions, discipline, research, close.
 - Use the tokens in `site/css/base.css`. Do not add colours or fonts.
 - Read `agency/BRIEF.md` for the design idea and voice, and `agency/02-tooling.md` for the motion and accessibility rules.
+- Keep it quiet: one idea per screen, no paragraph over one sentence, plenty of empty space. Motion follows the scroll and reverses.
+- `html.pinned` turns the scrolled scenes on. Every section must also work without it (reduced motion, no WebGL, short screens).
 - Copy must not claim a portfolio, returns, team or track record, or give fund size, stage or cheque size. This is a new fund: "we intend", "we believe". No em dashes.
 
 ## When rendering
-- One canvas moves between hero, layers and close. Poses are in `POSES` in `site/js/stage.js`; the surfaces and shaders are in `site/js/mark.js`.
+- One canvas moves between hero, layers, regions and close. Each scene's script turns scroll position into a pose; named poses are in `POSES` in `site/js/stage.js`; the surfaces and shaders are in `site/js/mark.js`.
 - `npm run render` rebuilds the still images in `site/assets/`. See the README for the one-time setup.
 
 ## Before saying a change is done

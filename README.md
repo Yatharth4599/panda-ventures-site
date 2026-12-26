@@ -4,6 +4,11 @@ A landing page where the logo is the thesis. The ribbon P is rebuilt in 3D and c
 
 ![The hero](docs/hero.webp)
 
+| | |
+|---|---|
+| ![The mark wearing a flag, one place at a time](docs/regions.webp) | ![Struck words falling away as slices](docs/discipline.webp) |
+| ![The beam and what misses it](docs/research.webp) | ![The statement inside the mark](docs/close.webp) |
+
 ## Run it
 
 You need [Node.js](https://nodejs.org) 20 or newer. Nothing has to be installed to see the site.
@@ -80,4 +85,4 @@ Keep `npm start` running in another terminal for the commands below.
 
 ## Rights
 
-The Panda Ventures name, logo and copy belong to their owner, and no licence to reuse them is given here. Bundled third-party work keeps its own licence: [three.js](https://github.com/mrdoob/three.js) (MIT), [GSAP](https://gsap.com/standard-license) (GreenSock standard licence), and [Red Hat Display and Text](https://github.com/RedHatOfficial/RedHatFont) (SIL Open Font License). The wordmark was drawn from [Montserrat](https://github.com/JulietaUla/Montserrat) (SIL Open Font License).
+The Panda Ventures name, logo and copy belong to their owner, and no licence to reuse them is given here. Bundled third-party work keeps its own licence: [three.js](https://github.com/mrdoob/three.js) (MIT), [GSAP](https://gsap.com/standard-license) (GreenSock standard licence), and [Red Hat Display and Text](https://github.com/RedHatOfficial/RedHatFont) (SIL Open Font License), and [flag-icons](https://github.com/lipis/flag-icons) (MIT). The wordmark was drawn from [Montserrat](https://github.com/JulietaUla/Montserrat) (SIL Open Font License).

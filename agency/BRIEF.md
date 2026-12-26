@@ -57,3 +57,11 @@ Write `site/sections/<id>/section.html` (one `<section id="<id>">` root, semanti
 - Animate transform, opacity, stroke-dashoffset only.
 - Section padding-block: var(--gap-section). Background transparent on dark sections is fine; `discipline` uses class `paper`.
 - Test in isolation with `node tools/build.mjs` then `tools/look.mjs http://localhost:8123/site/index.html#<id> out.png 1280 800` and 390 844.
+
+## Round 3: client feedback, December 2026 (overrides anything above that conflicts)
+"Too wordy. No space to breathe." Cut words hard, enlarge what stays, let motion explain. About 1,600 words on the page now; the target is under 650.
+- One idea per screen. If a line is not missed when removed, remove it. No paragraph longer than one sentence of about 14 words. No captions explaining the graphic.
+- Empty space is part of the design: at 1440x900 at least half of each screen stays empty ground.
+- Motion follows the reader's scroll (progress, reversible, native speed) instead of playing once on a timer. No scroll hijack. A section may use a sticky stage of up to 220svh if it earns it.
+- Detail is available on demand (hover, focus, tap), one item at a time, never all at once.
+Chosen mixes: hero A that expands into B · economy B's sentence driving C's reach · regions C, the logo as the map, with flags · discipline A's struck words as B's falling slices · research A, the beam · close A, inside the mark.
